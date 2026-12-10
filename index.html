@@ -7,7 +7,7 @@
   <meta name="description" content="Class Prep Tracker for Political Science (Honours 2nd Year), Dinajpur Government College." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="manifest" href="manifest.json" />
+  <link rel="manifest" href="manifest.json?v=4" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <title>Class Prep Tracker — Political Science (H-2)</title>
@@ -17,8 +17,7 @@
       --bg-page: #020617;
       --bg-surface: #0f172a;
       --bg-surface-2: #1e293b;
-      --bg-surface-hover: #273549;
-      --bg-header: rgba(15, 23, 42, 0.94);
+      --bg-header: rgba(15, 23, 42, 0.95);
       --border: #1e293b;
       --border-strong: #334155;
       --text-main: #f8fafc;
@@ -37,18 +36,16 @@
       --warn-border: rgba(245, 158, 11, 0.35);
       --warn-text: #fcd34d;
       --danger: #f43f5e;
-      --danger-hover: #e11d48;
       --danger-text: #fda4af;
       --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-      --overlay: rgba(2, 6, 23, 0.72);
+      --overlay: rgba(2, 6, 23, 0.75);
     }
 
     [data-theme="light"] {
       --bg-page: #f1f5f9;
       --bg-surface: #ffffff;
       --bg-surface-2: #f8fafc;
-      --bg-surface-hover: #e2e8f0;
-      --bg-header: rgba(255, 255, 255, 0.94);
+      --bg-header: rgba(255, 255, 255, 0.95);
       --border: #e2e8f0;
       --border-strong: #cbd5e1;
       --text-main: #0f172a;
@@ -67,1080 +64,283 @@
       --warn-border: #fde68a;
       --warn-text: #b45309;
       --danger: #e11d48;
-      --danger-hover: #be123c;
       --danger-text: #be123c;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
       --overlay: rgba(15, 23, 42, 0.55);
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      font-size: 16px;
-      -webkit-text-size-adjust: 100%;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", "Hind Siliguri", Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", Arial, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
       line-height: 1.45;
       min-height: 100vh;
       padding-bottom: 84px;
       -webkit-tap-highlight-color: transparent;
-      transition: background-color 0.2s ease, color 0.2s ease;
     }
+    button, input, textarea, select { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    .container { width: 100%; max-width: 820px; margin: 0 auto; padding: 0 14px; }
+    .hidden { display: none !important; }
 
-    button, input, textarea, select {
-      font-family: inherit;
-      color: inherit;
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      background: none;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 0 14px;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    /* Storage Banner */
-    .storage-banner {
-      background: var(--warn-bg);
-      border-bottom: 1px solid var(--warn-border);
-      color: var(--warn-text);
+    /* Error Debug Box (only shows if runtime error happens) */
+    #runtimeErrorBox {
+      background: #7f1d1d;
+      color: #fecaca;
+      padding: 12px 14px;
       font-size: 12px;
-      padding: 10px 14px;
-    }
-
-    .storage-banner-inner {
-      max-width: 820px;
-      margin: 0 auto;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .storage-banner-close {
-      padding: 2px 8px;
-      border-radius: 8px;
-      background: rgba(0, 0, 0, 0.15);
-      color: inherit;
-      font-weight: 700;
-      font-size: 13px;
-      flex-shrink: 0;
+      border-bottom: 1px solid #ef4444;
+      word-break: break-word;
     }
 
     /* Header */
     .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
+      position: sticky; top: 0; z-index: 30;
       background: var(--bg-header);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
-
     .header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 11px 0;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 11px 0;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 3px 10px rgba(79, 70, 229, 0.35);
-      overflow: hidden;
+      width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 10px rgba(79, 70, 229, 0.35); overflow: hidden;
     }
-
-    .brand-text {
-      min-width: 0;
-    }
-
-    .brand-title {
-      font-size: 15.5px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
+    .brand-text { min-width: 0; }
+    .brand-title { font-size: 15.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .lang-btn {
-      height: 38px;
-      padding: 0 10px;
-      border-radius: 11px;
-      background: var(--primary-soft);
-      border: 1px solid var(--primary);
-      color: var(--primary-text);
-      font-size: 12px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      transition: transform 0.1s ease;
+      height: 38px; padding: 0 10px; border-radius: 11px;
+      background: var(--primary-soft); border: 1px solid var(--primary);
+      color: var(--primary-text); font-size: 12px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
     }
-
-    .lang-btn:active {
-      transform: scale(0.95);
-    }
-
     .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 17px;
-      transition: background-color 0.15s ease, transform 0.1s ease;
+      width: 38px; height: 38px; border-radius: 11px;
+      background: var(--bg-surface-2); border: 1px solid var(--border);
+      color: var(--text-main); display: flex; align-items: center; justify-content: center; font-size: 17px;
     }
+    .desktop-tabs { display: none; gap: 8px; padding: 8px 0 10px; border-top: 1px solid var(--border); }
+    .desktop-tab-btn { flex: 1; padding: 9px 12px; border-radius: 12px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
+    .desktop-tab-btn.active { background: var(--primary); color: #ffffff; }
 
-    .icon-btn:active {
-      transform: scale(0.95);
-    }
-
-    .desktop-tabs {
-      display: none;
-      gap: 8px;
-      padding: 8px 0 10px;
-      border-top: 1px solid var(--border);
-    }
-
-    .desktop-tab-btn {
-      flex: 1;
-      padding: 9px 12px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-muted);
-      background: transparent;
-      transition: all 0.15s ease;
-    }
-
-    .desktop-tab-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    /* Main Content */
-    .main-wrap {
-      padding-top: 14px;
-    }
-
-    .section-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
+    /* Panels & Strips */
+    .main-wrap { padding-top: 14px; }
+    .section-stack { display: flex; flex-direction: column; gap: 14px; }
     .panel {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px;
-      box-shadow: var(--shadow);
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 14px; box-shadow: var(--shadow);
     }
+    .panel-header-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .panel-kicker { font-size: 12px; font-weight: 700; color: var(--primary-text); display: flex; align-items: center; gap: 6px; }
+    .panel-hint { font-size: 11px; color: var(--text-muted); }
 
-    .panel-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .panel-kicker {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--primary-text);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .panel-hint {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    /* Quick Lookup Strip */
-    .quick-strip {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-
-    .quick-strip::-webkit-scrollbar {
-      display: none;
-    }
-
+    .quick-strip { display: flex; align-items: center; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .quick-strip::-webkit-scrollbar { display: none; }
     .ql-pill {
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 8px 13px;
-      border-radius: 12px;
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border-strong);
-      color: var(--text-main);
-      font-size: 12.5px;
-      font-weight: 600;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+      flex-shrink: 0; display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 13px; border-radius: 12px; background: var(--bg-surface-2);
+      border: 1px solid var(--border-strong); color: var(--text-main); font-size: 12.5px; font-weight: 600;
     }
+    .dot { width: 7px; height: 7px; border-radius: 999px; flex-shrink: 0; }
+    .dot-has-note { background: var(--success); }
+    .dot-empty { background: var(--text-muted); opacity: 0.45; }
 
-    .ql-pill:active {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      flex-shrink: 0;
-    }
-
-    .dot-has-note {
-      background: var(--success);
-    }
-
-    .dot-empty {
-      background: var(--text-muted);
-      opacity: 0.45;
-    }
-
-    /* Day Selector */
     .tomorrow-btn {
-      padding: 6px 12px;
-      border-radius: 10px;
-      background: var(--primary-soft);
-      color: var(--primary-text);
-      font-size: 12px;
-      font-weight: 600;
+      padding: 6px 12px; border-radius: 10px; background: var(--primary-soft);
+      color: var(--primary-text); font-size: 12px; font-weight: 600;
     }
-
-    .day-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
+    .day-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
     .day-pill {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 9px 4px;
-      border-radius: 12px;
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      transition: all 0.15s ease;
+      position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 9px 4px; border-radius: 12px; background: var(--bg-surface-2);
+      border: 1px solid var(--border); color: var(--text-main);
     }
+    .day-pill.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    .day-bn { font-size: 13.5px; font-weight: 700; line-height: 1.2; }
+    .day-en { font-size: 10px; opacity: 0.82; margin-top: 2px; }
+    .today-dot { position: absolute; top: 5px; right: 5px; width: 6px; height: 6px; border-radius: 999px; background: var(--warn); }
 
-    .day-pill.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-    }
-
-    .day-bn {
-      font-size: 13.5px;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-
-    .day-en {
-      font-size: 10px;
-      opacity: 0.82;
-      margin-top: 2px;
-    }
-
-    .today-dot {
-      position: absolute;
-      top: 5px;
-      right: 5px;
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: var(--warn);
-    }
-
-    /* Progress Bar */
-    .progress-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      margin-bottom: 6px;
-    }
-
-    .progress-label {
-      color: var(--text-soft);
-      font-weight: 600;
-    }
-
-    .progress-count {
-      color: var(--primary-text);
-      font-weight: 700;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 9px;
-      border-radius: 999px;
-      background: var(--bg-surface-2);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--primary), var(--success));
-      transition: width 0.25s ease;
-    }
+    .progress-meta { display: flex; align-items: center; justify-content: space-between; font-size: 12px; margin-bottom: 6px; }
+    .progress-label { color: var(--text-soft); font-weight: 600; }
+    .progress-count { color: var(--primary-text); font-weight: 700; }
+    .progress-track { width: 100%; height: 9px; border-radius: 999px; background: var(--bg-surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--primary), var(--success)); transition: width 0.25s ease; }
 
     /* Class Cards */
     .class-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
+      background: var(--bg-surface); border: 1px solid var(--border);
       border-left: 4px solid var(--accent-color, var(--primary));
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
+      border-radius: 18px; overflow: hidden; box-shadow: var(--shadow);
     }
-
-    .card-top {
-      padding: 14px 14px 10px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .card-top-left {
-      min-width: 0;
-    }
-
-    .meta-badges {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 6px;
-    }
-
-    .code-badge {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 8px;
-      background: var(--primary-soft);
-      color: var(--primary-text);
-    }
-
-    .period-text {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-soft);
-    }
-
-    .teacher-title {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--text-main);
-      line-height: 1.25;
-    }
-
-    .course-sub {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--primary-text);
-      margin-top: 2px;
-    }
-
+    .card-top { padding: 14px 14px 10px; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .card-top-left { min-width: 0; }
+    .meta-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .code-badge { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 8px; background: var(--primary-soft); color: var(--primary-text); }
+    .period-text { font-size: 12px; font-weight: 600; color: var(--text-soft); }
+    .teacher-title { font-size: 17px; font-weight: 700; color: var(--text-main); line-height: 1.25; }
+    .course-sub { font-size: 12px; font-weight: 600; color: var(--primary-text); margin-top: 2px; }
     .room-badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 10px;
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border);
-      color: var(--text-soft);
-      white-space: nowrap;
-      flex-shrink: 0;
+      font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 10px;
+      background: var(--bg-surface-2); border: 1px solid var(--border); color: var(--text-soft); white-space: nowrap; flex-shrink: 0;
     }
 
-    /* Previous Topic Prep Box */
-    .prep-box {
-      margin: 0 14px 12px;
-      padding: 12px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--bg-surface-2);
-    }
-
-    .prep-box.state-pending {
-      background: var(--warn-bg);
-      border-color: var(--warn-border);
-    }
-
-    .prep-box.state-done {
-      background: var(--success-bg);
-      border-color: var(--success-border);
-    }
-
-    .prep-box-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-      font-size: 11px;
-    }
-
-    .prep-box-label {
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .prep-box.state-pending .prep-box-label {
-      color: var(--warn-text);
-    }
-
-    .prep-box.state-done .prep-box-label {
-      color: var(--success-text);
-    }
-
-    .prep-date {
-      font-size: 10.5px;
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-
-    .prep-topic-title {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 4px;
-    }
-
-    .prep-topic-title.done {
-      text-decoration: line-through;
-      opacity: 0.75;
-    }
-
-    .prep-detail {
-      font-size: 12.5px;
-      color: var(--text-soft);
-      white-space: pre-line;
-      margin-bottom: 4px;
-    }
-
-    .prep-questions {
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px dashed var(--border-strong);
-      font-size: 12px;
-      color: var(--text-soft);
-      white-space: pre-line;
-    }
-
-    .prep-questions-label {
-      color: var(--danger-text);
-      font-weight: 700;
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .prep-empty {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      font-style: italic;
-    }
-
-    .prep-actions-row {
-      margin-top: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .prep-box { margin: 0 14px 12px; padding: 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg-surface-2); }
+    .prep-box.state-pending { background: var(--warn-bg); border-color: var(--warn-border); }
+    .prep-box.state-done { background: var(--success-bg); border-color: var(--success-border); }
+    .prep-box-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: 11px; }
+    .prep-box-label { font-weight: 700; color: var(--text-muted); }
+    .prep-box.state-pending .prep-box-label { color: var(--warn-text); }
+    .prep-box.state-done .prep-box-label { color: var(--success-text); }
+    .prep-date { font-size: 10.5px; color: var(--text-muted); white-space: nowrap; }
+    .prep-topic-title { font-size: 14.5px; font-weight: 700; color: var(--text-main); margin-bottom: 4px; }
+    .prep-topic-title.done { text-decoration: line-through; opacity: 0.75; }
+    .prep-detail { font-size: 12.5px; color: var(--text-soft); white-space: pre-line; margin-bottom: 4px; }
+    .prep-questions { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border-strong); font-size: 12px; color: var(--text-soft); white-space: pre-line; }
+    .prep-questions-label { color: var(--danger-text); font-weight: 700; display: block; margin-bottom: 2px; }
+    .prep-empty { font-size: 12.5px; color: var(--text-muted); font-style: italic; }
+    .prep-actions-row { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .prep-toggle-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      color: var(--text-main);
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 10px;
+      font-size: 12px; font-weight: 700; background: var(--bg-surface); border: 1px solid var(--border-strong); color: var(--text-main);
     }
-
-    .prep-toggle-btn.done {
-      background: var(--success);
-      border-color: var(--success);
-      color: #ffffff;
-    }
-
+    .prep-toggle-btn.done { background: var(--success); border-color: var(--success); color: #ffffff; }
     .prep-edit-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 7px 11px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      background: var(--primary-soft);
-      border: 1px solid var(--primary);
-      color: var(--primary-text);
+      display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border-radius: 10px;
+      font-size: 12px; font-weight: 700; background: var(--primary-soft); border: 1px solid var(--primary); color: var(--primary-text);
     }
 
-    /* Card Footer */
     .card-footer {
-      padding: 11px 14px;
-      background: var(--bg-surface-2);
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      padding: 11px 14px; background: var(--bg-surface-2); border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
-
-    .next-class-text {
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-
-    .next-class-text strong {
-      color: var(--text-soft);
-    }
+    .next-class-text { font-size: 11.5px; color: var(--text-muted); }
+    .next-class-text strong { color: var(--text-soft); }
 
     .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 12px;
-      background: var(--primary);
-      color: #ffffff;
-      font-size: 12.5px;
-      font-weight: 700;
-      transition: background-color 0.15s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; border-radius: 12px; background: var(--primary); color: #ffffff; font-size: 12.5px; font-weight: 700;
     }
-
-    .btn-primary:active {
-      background: var(--primary-hover);
-    }
-
     .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 12px;
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border-strong);
-      color: var(--text-main);
-      font-size: 12.5px;
-      font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; border-radius: 12px; background: var(--bg-surface-2); border: 1px solid var(--border-strong); color: var(--text-main); font-size: 12.5px; font-weight: 600;
     }
-
     .btn-danger {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      padding: 9px 14px;
-      border-radius: 12px;
-      background: var(--danger);
-      color: #ffffff;
-      font-size: 12.5px;
-      font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 9px 14px; border-radius: 12px; background: var(--danger); color: #ffffff; font-size: 12.5px; font-weight: 700;
     }
+    .btn-full { width: 100%; }
 
-    .btn-full {
-      width: 100%;
-    }
-
-    /* Teachers Grid */
-    .teachers-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
+    /* Teachers Grid & Routine */
+    .teachers-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     .teacher-card {
-      text-align: left;
-      width: 100%;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent-color, var(--primary));
-      border-radius: 16px;
-      padding: 14px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      text-align: left; width: 100%; background: var(--bg-surface); border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-color, var(--primary)); border-radius: 16px; padding: 14px;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
     }
+    .teacher-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .teacher-stats { font-size: 11px; color: var(--text-muted); }
+    .teacher-latest-box { padding: 9px 11px; border-radius: 12px; background: var(--bg-surface-2); border: 1px solid var(--border); }
+    .teacher-latest-kicker { font-size: 10px; color: var(--text-muted); text-transform: uppercase; font-weight: 700; margin-bottom: 2px; }
+    .teacher-latest-val { font-size: 12.5px; font-weight: 600; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .teacher-card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .teacher-stats {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .teacher-latest-box {
-      padding: 9px 11px;
-      border-radius: 12px;
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border);
-    }
-
-    .teacher-latest-kicker {
-      font-size: 10px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-
-    .teacher-latest-val {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-main);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Routine Table (Up to 1:05 PM) */
-    .routine-head-center {
-      text-align: center;
-      margin-bottom: 12px;
-    }
-
-    .routine-head-center h2 {
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    .routine-head-center p {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
+    .routine-head-center { text-align: center; margin-bottom: 12px; }
+    .routine-head-center h2 { font-size: 15px; font-weight: 800; }
+    .routine-head-center p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
     .routine-time-badge {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--success-bg);
-      border: 1px solid var(--success-border);
-      color: var(--success-text);
-      font-size: 11px;
-      font-weight: 700;
+      display: inline-block; margin-top: 6px; padding: 4px 10px; border-radius: 999px;
+      background: var(--success-bg); border: 1px solid var(--success-border); color: var(--success-text); font-size: 11px; font-weight: 700;
     }
+    .table-scroll { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border-strong); }
+    table.routine-table { width: 100%; min-width: 540px; border-collapse: collapse; font-size: 12px; text-align: center; }
+    table.routine-table th, table.routine-table td { padding: 9px 8px; border: 1px solid var(--border); }
+    table.routine-table thead th { background: var(--bg-surface-2); color: var(--text-main); font-weight: 700; }
+    table.routine-table .day-col { background: var(--bg-surface-2); font-weight: 700; text-align: left; padding-left: 10px; white-space: nowrap; }
+    table.dir-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table.dir-table th, table.dir-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    table.dir-table thead th { background: var(--bg-surface-2); font-weight: 700; }
 
-    .table-scroll {
-      overflow-x: auto;
-      border-radius: 12px;
-      border: 1px solid var(--border-strong);
-    }
-
-    table.routine-table {
-      width: 100%;
-      min-width: 540px;
-      border-collapse: collapse;
-      font-size: 12px;
-      text-align: center;
-    }
-
-    table.routine-table th,
-    table.routine-table td {
-      padding: 9px 8px;
-      border: 1px solid var(--border);
-    }
-
-    table.routine-table thead th {
-      background: var(--bg-surface-2);
-      color: var(--text-main);
-      font-weight: 700;
-    }
-
-    table.routine-table .day-col {
-      background: var(--bg-surface-2);
-      font-weight: 700;
-      text-align: left;
-      padding-left: 10px;
-      white-space: nowrap;
-    }
-
-    table.dir-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-    }
-
-    table.dir-table th,
-    table.dir-table td {
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-    }
-
-    table.dir-table thead th {
-      background: var(--bg-surface-2);
-      font-weight: 700;
-    }
-
-    /* Mobile Bottom Navigation */
+    /* Bottom Nav */
     .mobile-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 30;
-      background: var(--bg-header);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border);
-      padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px));
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: var(--bg-header); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border); padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px));
     }
-
-    .mobile-nav-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
+    .mobile-nav-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-width: 600px; margin: 0 auto; }
     .mobile-tab-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      padding: 7px 4px;
-      border-radius: 12px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; padding: 7px 4px; border-radius: 12px; font-size: 11px; font-weight: 700; color: var(--text-muted);
     }
+    .mobile-tab-btn.active { background: var(--primary-soft); color: var(--primary-text); }
+    .mobile-tab-icon { font-size: 17px; line-height: 1; }
 
-    .mobile-tab-btn.active {
-      background: var(--primary-soft);
-      color: var(--primary-text);
-    }
-
-    .mobile-tab-icon {
-      font-size: 17px;
-      line-height: 1;
-    }
-
-    /* Modals & Forms */
+    /* Modals */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: var(--overlay);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 0;
+      position: fixed; inset: 0; z-index: 50; background: var(--overlay);
+      display: flex; align-items: flex-end; justify-content: center; padding: 0;
     }
-
     .modal-sheet {
-      width: 100%;
-      max-width: 540px;
-      max-height: 90vh;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 22px 22px 0 0;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+      width: 100%; max-width: 540px; max-height: 90vh; background: var(--bg-surface);
+      border: 1px solid var(--border-strong); border-radius: 22px 22px 0 0;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
     }
-
     .modal-header {
-      padding: 15px 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-shrink: 0;
+      padding: 15px 16px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
     }
+    .modal-title { font-size: 16px; font-weight: 700; }
+    .modal-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .modal-close { width: 34px; height: 34px; border-radius: 10px; background: var(--bg-surface-2); color: var(--text-muted); font-size: 16px; font-weight: 700; flex-shrink: 0; }
+    .modal-body { padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+    .callout-info { padding: 11px 12px; border-radius: 12px; background: var(--primary-soft); border: 1px solid var(--primary); color: var(--primary-text); font-size: 12px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-label { font-size: 12px; font-weight: 700; color: var(--text-soft); }
+    .form-input, .form-textarea, .form-select {
+      width: 100%; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid var(--border-strong); background: var(--bg-surface-2); color: var(--text-main); font-size: 14px; outline: none;
+    }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .modal-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding-top: 4px; }
 
-    .modal-title {
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    .modal-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .modal-close {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--bg-surface-2);
-      color: var(--text-muted);
-      font-size: 16px;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .modal-body {
-      padding: 16px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .callout-info {
-      padding: 11px 12px;
-      border-radius: 12px;
-      background: var(--primary-soft);
-      border: 1px solid var(--primary);
-      color: var(--primary-text);
-      font-size: 12px;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .form-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-soft);
-    }
-
-    .form-input,
-    .form-textarea,
-    .form-select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-surface-2);
-      color: var(--text-main);
-      font-size: 14px;
-      outline: none;
-    }
-
-    .form-input:focus,
-    .form-textarea:focus,
-    .form-select:focus {
-      border-color: var(--primary);
-    }
-
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .modal-actions {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-      padding-top: 4px;
-    }
-
-    .history-item {
-      padding: 12px;
-      border-radius: 14px;
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .history-item-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .status-pill {
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .status-pill.done {
-      background: var(--success-bg);
-      color: var(--success-text);
-    }
-
-    .status-pill.pending {
-      background: var(--warn-bg);
-      color: var(--warn-text);
-    }
-
-    .history-item-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 6px;
-      border-top: 1px solid var(--border);
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .text-link-btn {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 8px;
-    }
-
-    .text-link-edit {
-      color: var(--primary-text);
-      background: var(--primary-soft);
-      margin-right: 6px;
-    }
-
-    .text-link-del {
-      color: var(--danger-text);
-    }
+    .history-item { padding: 12px; border-radius: 14px; background: var(--bg-surface-2); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
+    .history-item-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .status-pill { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+    .status-pill.done { background: var(--success-bg); color: var(--success-text); }
+    .status-pill.pending { background: var(--warn-bg); color: var(--warn-text); }
+    .history-item-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 6px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-muted); }
+    .text-link-btn { font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 8px; }
+    .text-link-edit { color: var(--primary-text); background: var(--primary-soft); margin-right: 6px; }
+    .text-link-del { color: var(--danger-text); }
 
     .toast {
-      position: fixed;
-      bottom: 84px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 60;
-      background: var(--text-main);
-      color: var(--bg-page);
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 12.5px;
-      font-weight: 700;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-      max-width: 90vw;
-      text-align: center;
+      position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%); z-index: 60;
+      background: var(--text-main); color: var(--bg-page); padding: 10px 16px; border-radius: 12px;
+      font-size: 12.5px; font-weight: 700; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); max-width: 90vw; text-align: center;
     }
 
     @media (min-width: 640px) {
-      body {
-        padding-bottom: 32px;
-      }
-      .desktop-tabs {
-        display: flex;
-      }
-      .mobile-nav {
-        display: none;
-      }
-      .teachers-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .modal-backdrop {
-        align-items: center;
-        padding: 16px;
-      }
-      .modal-sheet {
-        border-radius: 20px;
-      }
-      .toast {
-        bottom: 24px;
-      }
+      body { padding-bottom: 32px; }
+      .desktop-tabs { display: flex; }
+      .mobile-nav { display: none; }
+      .teachers-grid { grid-template-columns: repeat(2, 1fr); }
+      .modal-backdrop { align-items: center; padding: 16px; }
+      .modal-sheet { border-radius: 20px; }
+      .toast { bottom: 24px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Storage Warning Banner -->
-  <div id="storageBanner" class="storage-banner hidden">
-    <div class="storage-banner-inner">
-      <span id="storageBannerText">⚠️ ফাইল ম্যানেজার (content://) থেকে ওপেন করায় ব্রাউজার স্থায়ী সেভ ব্লক করেছে। স্থায়ী সেভের জন্য ওয়েব লিংক বা APK ব্যবহার করুন।</span>
-      <button type="button" id="dismissBannerBtn" class="storage-banner-close" aria-label="Close">✕</button>
-    </div>
-  </div>
+  <!-- Runtime Error Display (Hidden unless an error occurs) -->
+  <div id="runtimeErrorBox" class="hidden"></div>
 
   <!-- Top Header -->
   <header class="app-header">
@@ -1163,9 +363,9 @@
           </div>
         </div>
         <div class="header-actions">
-          <button type="button" id="langToggleBtn" class="lang-btn" title="Switch Language (বাংলা / English)">EN</button>
-          <button type="button" id="openBackupBtn" class="icon-btn" title="Backup & Restore" aria-label="Backup">💾</button>
-          <button type="button" id="themeToggleBtn" class="icon-btn" title="Toggle Theme" aria-label="Theme">☀️</button>
+          <button type="button" id="langToggleBtn" class="lang-btn">EN</button>
+          <button type="button" id="openBackupBtn" class="icon-btn" title="Backup">💾</button>
+          <button type="button" id="themeToggleBtn" class="icon-btn" title="Theme">☀️</button>
         </div>
       </div>
 
@@ -1180,7 +380,6 @@
 
   <!-- Main Content -->
   <main class="container main-wrap">
-
     <!-- TAB 1: DAILY PREP -->
     <section id="tab-daily" class="section-stack">
       <div class="panel">
@@ -1254,7 +453,6 @@
         </div>
       </div>
     </section>
-
   </main>
 
   <!-- Mobile Bottom Nav -->
@@ -1395,6 +593,7 @@
       <div class="modal-body">
         <button type="button" id="exportJsonBtn" class="btn-primary btn-full">⬇️ JSON ফাইল ডাউনলোড করুন</button>
         <button type="button" id="copyJsonBtn" class="btn-secondary btn-full">📋 JSON টেক্সট কপি করুন</button>
+        <button type="button" id="forceResetCacheBtn" class="btn-secondary btn-full">🔄 ক্যাশ রিফ্রেশ করুন (Force Reload)</button>
 
         <div style="border-top:1px solid var(--border);padding-top:12px;">
           <label id="bkPasteLabel" class="form-label" for="importJsonTextarea">JSON পেস্ট করে রিস্টোর করুন</label>
@@ -1430,60 +629,63 @@
   <div id="toast" class="toast hidden"></div>
 
   <script>
+    window.onerror = function (msg, url, line) {
+      var box = document.getElementById('runtimeErrorBox');
+      if (box) {
+        box.textContent = 'Error: ' + msg + ' (Line ' + line + ')';
+        box.classList.remove('hidden');
+      }
+    };
+
     (function () {
       'use strict';
 
-      // =====================================================================
-      // 1. SAFE STORAGE
-      // =====================================================================
-      var memoryStore = {};
-      var storageAvailable = false;
-
-      function testStorage() {
-        try {
-          if (typeof window !== 'undefined' && window.localStorage) {
-            var testKey = '__prep_tracker_test__';
-            window.localStorage.setItem(testKey, '1');
-            window.localStorage.removeItem(testKey);
-            return true;
+      // Clear any stale Service Worker caches from v1/v2/v3 automatically
+      if ('caches' in window) {
+        caches.keys().then(function (keys) {
+          for (var i = 0; i < keys.length; i++) {
+            if (keys[i] !== 'class-prep-tracker-v4') {
+              caches.delete(keys[i]);
+            }
           }
-        } catch (e) {
-          return false;
-        }
-        return false;
+        }).catch(function () {});
       }
 
-      storageAvailable = testStorage();
+      var memoryStore = {};
+      var storageAvailable = false;
+      try {
+        if (typeof window !== 'undefined' && window.localStorage) {
+          window.localStorage.setItem('__pt_test__', '1');
+          window.localStorage.removeItem('__pt_test__');
+          storageAvailable = true;
+        }
+      } catch (e) { storageAvailable = false; }
 
       var safeStorage = {
-        getItem: function (key) {
+        getItem: function (k) {
           if (storageAvailable) {
-            try { return window.localStorage.getItem(key); } catch (e) { storageAvailable = false; }
+            try { return window.localStorage.getItem(k); } catch (e) { storageAvailable = false; }
           }
-          return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+          return Object.prototype.hasOwnProperty.call(memoryStore, k) ? memoryStore[k] : null;
         },
-        setItem: function (key, value) {
-          memoryStore[key] = String(value);
+        setItem: function (k, v) {
+          memoryStore[k] = String(v);
           if (storageAvailable) {
-            try { window.localStorage.setItem(key, String(value)); } catch (e) { storageAvailable = false; }
+            try { window.localStorage.setItem(k, String(v)); } catch (e) { storageAvailable = false; }
           }
         },
-        removeItem: function (key) {
-          delete memoryStore[key];
+        removeItem: function (k) {
+          delete memoryStore[k];
           if (storageAvailable) {
-            try { window.localStorage.removeItem(key); } catch (e) { storageAvailable = false; }
+            try { window.localStorage.removeItem(k); } catch (e) { storageAvailable = false; }
           }
         }
       };
 
-      // =====================================================================
-      // 2. BILINGUAL DICTIONARY (BN & EN)
-      // =====================================================================
       var I18N = {
         bn: {
           brandSub: 'রাষ্ট্রবিজ্ঞান (অনার্স ২য় বর্ষ) • দিনাজপুর সরকারি কলেজ',
           langBtnText: 'EN',
-          storageWarn: '⚠️ ফাইল ম্যানেজার (content://) থেকে ওপেন করায় ব্রাউজার স্থায়ী সেভ ব্লক করেছে। স্থায়ী সেভের জন্য ওয়েব লিংক বা APK ব্যবহার করুন।',
           tabDailyDesk: '📅 বার অনুযায়ী (Daily)',
           tabTeachersDesk: '👨‍🏫 শিক্ষক ও হিস্ট্রি',
           tabRoutineDesk: '📋 রুটিন (১:০৫ পর্যন্ত)',
@@ -1572,7 +774,6 @@
         en: {
           brandSub: 'Political Science (Honours 2nd Year) • Dinajpur Govt. College',
           langBtnText: 'বাং',
-          storageWarn: '⚠️ Opened via file manager (content://), so persistent storage is blocked. Use the web link or APK to save permanently.',
           tabDailyDesk: '📅 Daily Prep',
           tabTeachersDesk: '👨‍🏫 Teachers & History',
           tabRoutineDesk: '📋 Routine (Up to 1:05)',
@@ -1660,14 +861,12 @@
         }
       };
 
+      var currentLang = 'bn';
       function tStr(key) {
         var pack = I18N[currentLang] || I18N.bn;
         return pack[key] || I18N.bn[key] || key;
       }
 
-      // =====================================================================
-      // 3. SCHEDULE DATA (STRICTLY UP TO 01:05 PM / 5TH PERIOD)
-      // =====================================================================
       var DAYS = [
         { id: 'Sunday',    bn: 'রবি',   bnFull: 'রবিবার',    shortEn: 'Sun', jsDay: 0 },
         { id: 'Monday',    bn: 'সোম',   bnFull: 'সোমবার',    shortEn: 'Mon', jsDay: 1 },
@@ -1730,22 +929,11 @@
         ]
       };
 
-      // =====================================================================
-      // 4. STATE
-      // =====================================================================
       var STORAGE_KEY = 'dgc_polsci_h2_prep_tracker_v2';
       var THEME_KEY = 'dgc_polsci_h2_theme';
       var LANG_KEY = 'dgc_polsci_h2_lang';
 
-      var appState = {
-        notes: [],
-        preparedMap: {},
-        courseNames: {},
-        customNames: {}
-      };
-
-      var currentLang = 'bn';
-      var activeTab = 'daily';
+      var appState = { notes: [], preparedMap: {}, courseNames: {}, customNames: {} };
       var selectedDay = getDefaultDay();
       var activeQuickLookupId = null;
       var activeTeacherDetailId = null;
@@ -1759,23 +947,18 @@
             var parsed = JSON.parse(raw);
             if (parsed && typeof parsed === 'object') {
               appState.notes = Array.isArray(parsed.notes) ? parsed.notes : [];
-              appState.preparedMap = parsed.preparedMap && typeof parsed.preparedMap === 'object' ? parsed.preparedMap : {};
-              appState.courseNames = parsed.courseNames && typeof parsed.courseNames === 'object' ? parsed.courseNames : {};
-              appState.customNames = parsed.customNames && typeof parsed.customNames === 'object' ? parsed.customNames : {};
+              appState.preparedMap = (parsed.preparedMap && typeof parsed.preparedMap === 'object') ? parsed.preparedMap : {};
+              appState.courseNames = (parsed.courseNames && typeof parsed.courseNames === 'object') ? parsed.courseNames : {};
+              appState.customNames = (parsed.customNames && typeof parsed.customNames === 'object') ? parsed.customNames : {};
             }
           }
         } catch (e) {}
       }
 
       function saveState() {
-        try {
-          safeStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-        } catch (e) {}
+        try { safeStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
       }
 
-      // =====================================================================
-      // 5. HELPERS
-      // =====================================================================
       function escapeHtml(str) {
         if (str === null || str === undefined) return '';
         return String(str)
@@ -1802,12 +985,13 @@
         return 'Sunday';
       }
 
+      function pad2(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
       function getTodayIsoDate() {
         var d = new Date();
-        var yyyy = d.getFullYear();
-        var mm = String(d.getMonth() + 1).padStart(2, '0');
-        var dd = String(d.getDate()).padStart(2, '0');
-        return yyyy + '-' + mm + '-' + dd;
+        return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
       }
 
       function getDayLabel(dayId) {
@@ -1858,12 +1042,8 @@
       function findNextClass(teacherId, fromDayId, fromPeriod) {
         var startIdx = 0;
         for (var i = 0; i < DAYS.length; i++) {
-          if (DAYS[i].id === fromDayId) {
-            startIdx = i;
-            break;
-          }
+          if (DAYS[i].id === fromDayId) { startIdx = i; break; }
         }
-
         for (var offset = 0; offset <= DAYS.length; offset++) {
           var idx = (startIdx + offset) % DAYS.length;
           var dayObj = DAYS[idx];
@@ -1876,10 +1056,8 @@
             return {
               dayId: dayObj.id,
               dayBn: dayObj.bnFull,
-              periodNum: cls.period,
               periodLabel: getPeriodLabel(cls.period),
-              time: pInfo.time,
-              room: cls.room
+              time: pInfo.time
             };
           }
         }
@@ -1898,19 +1076,13 @@
         el.textContent = msg;
         el.classList.remove('hidden');
         if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          el.classList.add('hidden');
-        }, 2500);
+        toastTimer = setTimeout(function () { el.classList.add('hidden'); }, 2500);
       }
 
-      // =====================================================================
-      // 6. RENDER STATIC & DYNAMIC UI
-      // =====================================================================
       function applyStaticTranslations() {
         document.documentElement.setAttribute('lang', currentLang);
         document.getElementById('brandSubText').textContent = tStr('brandSub');
         document.getElementById('langToggleBtn').textContent = tStr('langBtnText');
-        document.getElementById('storageBannerText').textContent = tStr('storageWarn');
 
         document.getElementById('deskTabDaily').textContent = tStr('tabDailyDesk');
         document.getElementById('deskTabTeachers').textContent = tStr('tabTeachersDesk');
@@ -2063,44 +1235,30 @@
           html += '      <span class="period-text">' + escapeHtml(pLabel + ' • ' + pInfo.time) + '</span>';
           html += '    </div>';
           html += '    <h3 class="teacher-title">' + escapeHtml(displayName) + '</h3>';
-          if (customCourse) {
-            html += '  <div class="course-sub">' + escapeHtml(customCourse) + '</div>';
-          }
+          if (customCourse) html += '<div class="course-sub">' + escapeHtml(customCourse) + '</div>';
           html += '  </div>';
           html += '  <span class="room-badge">Room: ' + escapeHtml(cls.room) + '</span>';
           html += '</div>';
 
-          // Previous Class Prep Box
           html += '<div class="prep-box' + prepStateClass + '">';
           html += '  <div class="prep-box-head">';
           html += '    <span class="prep-box-label">' + escapeHtml(tStr('prevPrepHeader')) + '</span>';
-          if (latestNote) {
-            html += '  <span class="prep-date">' + escapeHtml(formatNoteDate(latestNote)) + '</span>';
-          }
+          if (latestNote) html += '<span class="prep-date">' + escapeHtml(formatNoteDate(latestNote)) + '</span>';
           html += '  </div>';
 
           if (latestNote) {
             html += '<div class="prep-topic-title' + (isDone ? ' done' : '') + '">' + escapeHtml(latestNote.title) + '</div>';
-            if (latestNote.details) {
-              html += '<div class="prep-detail">' + escapeHtml(latestNote.details) + '</div>';
-            }
-            if (latestNote.questions) {
-              html += '<div class="prep-questions"><span class="prep-questions-label">' + escapeHtml(tStr('possibleQ')) + '</span>' + escapeHtml(latestNote.questions) + '</div>';
-            }
+            if (latestNote.details) html += '<div class="prep-detail">' + escapeHtml(latestNote.details) + '</div>';
+            if (latestNote.questions) html += '<div class="prep-questions"><span class="prep-questions-label">' + escapeHtml(tStr('possibleQ')) + '</span>' + escapeHtml(latestNote.questions) + '</div>';
             html += '<div class="prep-actions-row">';
-            html += '  <button type="button" class="prep-toggle-btn' + (isDone ? ' done' : '') + '" data-action="toggle-prep" data-note-id="' + escapeHtml(latestNote.id) + '">' +
-              escapeHtml(isDone ? tStr('markedDone') : tStr('markDone')) +
-              '</button>';
-            html += '  <button type="button" class="prep-edit-btn" data-action="edit-note" data-note-id="' + escapeHtml(latestNote.id) + '">' +
-              escapeHtml(tStr('editShortBtn')) +
-              '</button>';
+            html += '  <button type="button" class="prep-toggle-btn' + (isDone ? ' done' : '') + '" data-action="toggle-prep" data-note-id="' + escapeHtml(latestNote.id) + '">' + escapeHtml(isDone ? tStr('markedDone') : tStr('markDone')) + '</button>';
+            html += '  <button type="button" class="prep-edit-btn" data-action="edit-note" data-note-id="' + escapeHtml(latestNote.id) + '">' + escapeHtml(tStr('editShortBtn')) + '</button>';
             html += '</div>';
           } else {
             html += '<div class="prep-empty">' + escapeHtml(tStr('noPrevNote')) + '</div>';
           }
           html += '</div>';
 
-          // Footer
           html += '<div class="card-footer">';
           html += '  <div class="next-class-text"><strong>' + escapeHtml(tStr('nextClassLabel')) + '</strong> ' + escapeHtml(nextText) + '</div>';
           html += '  <button type="button" class="btn-primary" data-action="add-topic" data-id="' + escapeHtml(cls.teacherId) + '" data-period="' + cls.period + '">' + escapeHtml(tStr('addTodayBtn')) + '</button>';
@@ -2127,10 +1285,7 @@
           var weeklyCount = getWeeklyClassCount(tid);
           var notesCount = getNotesForTeacher(tid).length;
           var latestNote = getLatestNoteForTeacher(tid);
-
-          var statsText = tStr('weeklyClassesFmt')
-            .replace('{w}', weeklyCount)
-            .replace('{n}', notesCount);
+          var statsText = tStr('weeklyClassesFmt').replace('{w}', weeklyCount).replace('{n}', notesCount);
 
           html += '<button type="button" class="teacher-card" style="--accent-color:' + escapeHtml(t.color) + '" data-action="open-teacher" data-id="' + escapeHtml(tid) + '">';
           html += '  <div class="teacher-card-head">';
@@ -2139,9 +1294,7 @@
           html += '  </div>';
           html += '  <div>';
           html += '    <div class="teacher-title">' + escapeHtml(displayName) + '</div>';
-          if (customCourse) {
-            html += '  <div class="course-sub">' + escapeHtml(customCourse) + '</div>';
-          }
+          if (customCourse) html += '<div class="course-sub">' + escapeHtml(customCourse) + '</div>';
           html += '  </div>';
           html += '  <div class="teacher-latest-box">';
           html += '    <div class="teacher-latest-kicker">' + escapeHtml(tStr('latestTopicKicker')) + '</div>';
@@ -2169,13 +1322,10 @@
           var day = DAYS[i];
           var clsList = SCHEDULE[day.id] || [];
           var byPeriod = {};
-          for (var j = 0; j < clsList.length; j++) {
-            byPeriod[clsList[j].period] = clsList[j];
-          }
+          for (var j = 0; j < clsList.length; j++) byPeriod[clsList[j].period] = clsList[j];
 
           html += '<tr>';
           html += '<td class="day-col">' + escapeHtml(day.bnFull) + ' <span style="font-weight:400;color:var(--text-muted);">(' + escapeHtml(day.shortEn) + ')</span></td>';
-
           for (var per = 1; per <= 5; per++) {
             var c = byPeriod[per];
             if (!c) {
@@ -2184,8 +1334,7 @@
               var tName = getTeacherDisplayName(c.teacherId);
               var roomTxt = c.room !== '-' ? ('Room ' + c.room) : '';
               html += '<td><div style="font-weight:700;">' + escapeHtml(tName) + '</div>' +
-                (roomTxt ? '<div style="font-size:10px;color:var(--text-muted);">' + escapeHtml(roomTxt) + '</div>' : '') +
-                '</td>';
+                (roomTxt ? '<div style="font-size:10px;color:var(--text-muted);">' + escapeHtml(roomTxt) + '</div>' : '') + '</td>';
             }
           }
           html += '</tr>';
@@ -2207,14 +1356,7 @@
         dirBody.innerHTML = dirHtml;
       }
 
-      // =====================================================================
-      // 7. MODALS
-      // =====================================================================
-      function showModal(id) {
-        var el = document.getElementById(id);
-        if (el) el.classList.remove('hidden');
-      }
-
+      function showModal(id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); }
       function hideModal(id) {
         var el = document.getElementById(id);
         if (el) el.classList.add('hidden');
@@ -2246,26 +1388,16 @@
           html += '    <span class="prep-date">' + escapeHtml(formatNoteDate(latestNote)) + '</span>';
           html += '  </div>';
           html += '  <div class="prep-topic-title' + (isDone ? ' done' : '') + '">' + escapeHtml(latestNote.title) + '</div>';
-          if (latestNote.details) {
-            html += '<div class="prep-detail">' + escapeHtml(latestNote.details) + '</div>';
-          }
-          if (latestNote.questions) {
-            html += '<div class="prep-questions"><span class="prep-questions-label">' + escapeHtml(tStr('possibleQ')) + '</span>' + escapeHtml(latestNote.questions) + '</div>';
-          }
+          if (latestNote.details) html += '<div class="prep-detail">' + escapeHtml(latestNote.details) + '</div>';
+          if (latestNote.questions) html += '<div class="prep-questions"><span class="prep-questions-label">' + escapeHtml(tStr('possibleQ')) + '</span>' + escapeHtml(latestNote.questions) + '</div>';
           html += '  <div class="prep-actions-row">';
-          html += '    <button type="button" class="prep-toggle-btn' + (isDone ? ' done' : '') + '" data-action="toggle-prep" data-note-id="' + escapeHtml(latestNote.id) + '">' +
-            escapeHtml(isDone ? tStr('markedDone') : tStr('markDone')) +
-            '</button>';
-          html += '    <button type="button" class="prep-edit-btn" data-action="edit-note" data-note-id="' + escapeHtml(latestNote.id) + '">' +
-            escapeHtml(tStr('editShortBtn')) +
-            '</button>';
+          html += '    <button type="button" class="prep-toggle-btn' + (isDone ? ' done' : '') + '" data-action="toggle-prep" data-note-id="' + escapeHtml(latestNote.id) + '">' + escapeHtml(isDone ? tStr('markedDone') : tStr('markDone')) + '</button>';
+          html += '    <button type="button" class="prep-edit-btn" data-action="edit-note" data-note-id="' + escapeHtml(latestNote.id) + '">' + escapeHtml(tStr('editShortBtn')) + '</button>';
           html += '  </div>';
           html += '</div>';
           box.innerHTML = html;
         } else {
-          box.innerHTML = '<div class="prep-box" style="margin:0;text-align:center;padding:18px;">' +
-            '<div class="prep-empty">' + escapeHtml(displayName + tStr('noPrevNoteTeacher')) + '</div>' +
-            '</div>';
+          box.innerHTML = '<div class="prep-box" style="margin:0;text-align:center;padding:18px;"><div class="prep-empty">' + escapeHtml(displayName + tStr('noPrevNoteTeacher')) + '</div></div>';
         }
       }
 
@@ -2285,22 +1417,16 @@
         document.getElementById('topicModalSubtitle').textContent = displayName + ' (' + t.code + ')';
 
         var delBtn = document.getElementById('btnTopicDeleteInModal');
-        if (existingNote) {
-          delBtn.classList.remove('hidden');
-        } else {
-          delBtn.classList.add('hidden');
-        }
+        if (existingNote) delBtn.classList.remove('hidden');
+        else delBtn.classList.add('hidden');
 
         document.getElementById('topicTitleInput').value = existingNote ? existingNote.title : '';
         document.getElementById('topicDetailsInput').value = existingNote ? (existingNote.details || '') : '';
         document.getElementById('topicQuestionsInput').value = existingNote ? (existingNote.questions || '') : '';
 
         var typeSelect = document.getElementById('topicClassTypeSelect');
-        if (existingNote) {
-          typeSelect.value = existingNote.isExtra ? 'Extra' : (existingNote.taughtDay || dayId);
-        } else {
-          typeSelect.value = isExtraDefault ? 'Extra' : dayId;
-        }
+        if (existingNote) typeSelect.value = existingNote.isExtra ? 'Extra' : (existingNote.taughtDay || dayId);
+        else typeSelect.value = isExtraDefault ? 'Extra' : dayId;
 
         document.getElementById('topicDateInput').value = (existingNote && existingNote.dateStr) ? existingNote.dateStr : getTodayIsoDate();
 
@@ -2343,12 +1469,8 @@
           html += '    <div style="font-weight:700;font-size:14px;">' + escapeHtml(n.title) + '</div>';
           html += '    <span class="status-pill ' + (isDone ? 'done' : 'pending') + '">' + escapeHtml(isDone ? tStr('statusDone') : tStr('statusPending')) + '</span>';
           html += '  </div>';
-          if (n.details) {
-            html += '<div class="prep-detail" style="margin:0;">' + escapeHtml(n.details) + '</div>';
-          }
-          if (n.questions) {
-            html += '<div style="font-size:12px;color:var(--danger-text);white-space:pre-line;">❓ ' + escapeHtml(n.questions) + '</div>';
-          }
+          if (n.details) html += '<div class="prep-detail" style="margin:0;">' + escapeHtml(n.details) + '</div>';
+          if (n.questions) html += '<div style="font-size:12px;color:var(--danger-text);white-space:pre-line;">❓ ' + escapeHtml(n.questions) + '</div>';
           html += '  <div class="history-item-foot">';
           html += '    <span>' + escapeHtml(formatNoteDate(n)) + '</span>';
           html += '    <div>';
@@ -2361,11 +1483,7 @@
         listEl.innerHTML = html;
       }
 
-      // =====================================================================
-      // 8. TAB, THEME & LANGUAGE SWITCHING
-      // =====================================================================
       function switchTab(tabName) {
-        activeTab = tabName;
         var tabs = ['daily', 'teachers', 'routine'];
         for (var i = 0; i < tabs.length; i++) {
           var sec = document.getElementById('tab-' + tabs[i]);
@@ -2374,14 +1492,10 @@
             else sec.classList.add('hidden');
           }
         }
-
         var tabBtns = document.querySelectorAll('[data-action="switch-tab"]');
         for (var j = 0; j < tabBtns.length; j++) {
-          if (tabBtns[j].getAttribute('data-tab') === tabName) {
-            tabBtns[j].classList.add('active');
-          } else {
-            tabBtns[j].classList.remove('active');
-          }
+          if (tabBtns[j].getAttribute('data-tab') === tabName) tabBtns[j].classList.add('active');
+          else tabBtns[j].classList.remove('active');
         }
       }
 
@@ -2391,40 +1505,14 @@
         document.getElementById('themeToggleBtn').textContent = resolved === 'dark' ? '☀️' : '🌙';
       }
 
-      function initThemeAndLang() {
-        var savedTheme = safeStorage.getItem(THEME_KEY);
-        applyTheme(savedTheme === 'light' ? 'light' : 'dark');
-
-        var savedLang = safeStorage.getItem(LANG_KEY);
-        currentLang = savedLang === 'en' ? 'en' : 'bn';
-      }
-
-      // =====================================================================
-      // 9. EVENT DELEGATION & LISTENERS
-      // =====================================================================
       document.addEventListener('click', function (e) {
-        var target = e.target.closest('[data-action]');
+        var target = e.target.closest ? e.target.closest('[data-action]') : null;
         if (target) {
           var action = target.getAttribute('data-action');
-
-          if (action === 'switch-tab') {
-            switchTab(target.getAttribute('data-tab'));
-            return;
-          }
-          if (action === 'select-day') {
-            selectedDay = target.getAttribute('data-day');
-            renderDayPills();
-            renderDailyClasses();
-            return;
-          }
-          if (action === 'quick-lookup') {
-            openQuickLookupModal(target.getAttribute('data-id'));
-            return;
-          }
-          if (action === 'open-teacher') {
-            openTeacherDetailModal(target.getAttribute('data-id'));
-            return;
-          }
+          if (action === 'switch-tab') { switchTab(target.getAttribute('data-tab')); return; }
+          if (action === 'select-day') { selectedDay = target.getAttribute('data-day'); renderDayPills(); renderDailyClasses(); return; }
+          if (action === 'quick-lookup') { openQuickLookupModal(target.getAttribute('data-id')); return; }
+          if (action === 'open-teacher') { openTeacherDetailModal(target.getAttribute('data-id')); return; }
           if (action === 'add-topic') {
             openTopicModal({
               teacherId: target.getAttribute('data-id'),
@@ -2465,7 +1553,6 @@
             return;
           }
         }
-
         if (e.target.classList && e.target.classList.contains('modal-backdrop')) {
           var modalId = e.target.getAttribute('data-modal');
           if (modalId) hideModal(modalId);
@@ -2477,10 +1564,6 @@
         safeStorage.setItem(LANG_KEY, currentLang);
         renderAll();
         showToast(currentLang === 'bn' ? 'ভাষা: বাংলা' : 'Language: English');
-      });
-
-      document.getElementById('dismissBannerBtn').addEventListener('click', function () {
-        document.getElementById('storageBanner').classList.add('hidden');
       });
 
       document.getElementById('themeToggleBtn').addEventListener('click', function () {
@@ -2497,16 +1580,23 @@
         showToast(tStr('toastTomorrow').replace('{d}', getDayLabel(selectedDay)));
       });
 
-      document.getElementById('openBackupBtn').addEventListener('click', function () {
-        showModal('backupModal');
+      document.getElementById('openBackupBtn').addEventListener('click', function () { showModal('backupModal'); });
+
+      document.getElementById('forceResetCacheBtn').addEventListener('click', function () {
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations().then(function (regs) {
+            for (var i = 0; i < regs.length; i++) regs[i].unregister();
+            window.location.reload(true);
+          });
+        } else {
+          window.location.reload(true);
+        }
       });
 
       document.getElementById('qlAddExtraBtn').addEventListener('click', function () {
         var tid = activeQuickLookupId;
         hideModal('quickLookupModal');
-        if (tid) {
-          openTopicModal({ teacherId: tid, dayId: getDefaultDay(), isExtraDefault: true });
-        }
+        if (tid) openTopicModal({ teacherId: tid, dayId: getDefaultDay(), isExtraDefault: true });
       });
 
       document.getElementById('qlOpenHistoryBtn').addEventListener('click', function () {
@@ -2535,7 +1625,6 @@
         var dateStr = document.getElementById('topicDateInput').value || getTodayIsoDate();
 
         if (!title) return;
-
         var isExtra = classType === 'Extra';
         var taughtDay = isExtra ? getDefaultDay() : classType;
 
@@ -2576,13 +1665,10 @@
         if (!activeTeacherDetailId) return;
         var nameVal = document.getElementById('customNameInput').value.trim();
         var courseVal = document.getElementById('customCourseInput').value.trim();
-
         if (nameVal) appState.customNames[activeTeacherDetailId] = nameVal;
         else delete appState.customNames[activeTeacherDetailId];
-
         if (courseVal) appState.courseNames[activeTeacherDetailId] = courseVal;
         else delete appState.courseNames[activeTeacherDetailId];
-
         saveState();
         renderAll();
         openTeacherDetailModal(activeTeacherDetailId);
@@ -2618,9 +1704,7 @@
           document.body.removeChild(a);
           URL.revokeObjectURL(url);
           showToast(tStr('toastDownloaded'));
-        } catch (e) {
-          showToast(tStr('toastDownloadErr'));
-        }
+        } catch (e) { showToast(tStr('toastDownloadErr')); }
       });
 
       document.getElementById('copyJsonBtn').addEventListener('click', function () {
@@ -2631,12 +1715,7 @@
         temp.style.opacity = '0';
         document.body.appendChild(temp);
         temp.select();
-        try {
-          document.execCommand('copy');
-          showToast(tStr('toastCopied'));
-        } catch (e) {
-          showToast(tStr('toastCopyErr'));
-        }
+        try { document.execCommand('copy'); showToast(tStr('toastCopied')); } catch (e) { showToast(tStr('toastCopyErr')); }
         document.body.removeChild(temp);
       });
 
@@ -2645,27 +1724,20 @@
           var parsed = JSON.parse(str);
           if (parsed && Array.isArray(parsed.notes)) {
             appState.notes = parsed.notes;
-            appState.preparedMap = parsed.preparedMap && typeof parsed.preparedMap === 'object' ? parsed.preparedMap : {};
-            appState.courseNames = parsed.courseNames && typeof parsed.courseNames === 'object' ? parsed.courseNames : {};
-            appState.customNames = parsed.customNames && typeof parsed.customNames === 'object' ? parsed.customNames : {};
+            appState.preparedMap = (parsed.preparedMap && typeof parsed.preparedMap === 'object') ? parsed.preparedMap : {};
+            appState.courseNames = (parsed.courseNames && typeof parsed.courseNames === 'object') ? parsed.courseNames : {};
+            appState.customNames = (parsed.customNames && typeof parsed.customNames === 'object') ? parsed.customNames : {};
             saveState();
             renderAll();
             hideModal('backupModal');
             showToast(tStr('toastRestored'));
-          } else {
-            showToast(tStr('toastInvalidJson'));
-          }
-        } catch (e) {
-          showToast(tStr('toastInvalidJson'));
-        }
+          } else { showToast(tStr('toastInvalidJson')); }
+        } catch (e) { showToast(tStr('toastInvalidJson')); }
       }
 
       document.getElementById('importTextBtn').addEventListener('click', function () {
         var val = document.getElementById('importJsonTextarea').value.trim();
-        if (!val) {
-          showToast(tStr('toastPasteFirst'));
-          return;
-        }
+        if (!val) { showToast(tStr('toastPasteFirst')); return; }
         restoreFromJsonString(val);
       });
 
@@ -2677,27 +1749,23 @@
         var file = e.target.files && e.target.files[0];
         if (!file) return;
         var reader = new FileReader();
-        reader.onload = function (ev) {
-          restoreFromJsonString(ev.target.result);
-        };
+        reader.onload = function (ev) { restoreFromJsonString(ev.target.result); };
         reader.readAsText(file);
         e.target.value = '';
       });
 
-      // =====================================================================
-      // 10. BOOTSTRAP & SERVICE WORKER
-      // =====================================================================
-      if (!storageAvailable) {
-        document.getElementById('storageBanner').classList.remove('hidden');
-      }
-      initThemeAndLang();
+      // Bootstrap immediately
+      applyTheme(safeStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark');
+      currentLang = safeStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'bn';
       loadState();
       switchTab('daily');
       renderAll();
 
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./sw.js').catch(function () {});
+          navigator.serviceWorker.register('./sw.js?v=4').then(function (reg) {
+            reg.update();
+          }).catch(function () {});
         });
       }
     })();
