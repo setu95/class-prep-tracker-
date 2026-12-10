@@ -1,0 +1,2423 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="Class Prep Tracker for Political Science (Honours 2nd Year), Dinajpur Government College." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Class Prep Tracker — Political Science (Honours 2nd Year)</title>
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & THEME VARIABLES (Dark Mode Default)
+       ===================================================================== */
+    :root,
+    [data-theme="dark"] {
+      --bg-page: #020617;
+      --bg-surface: #0f172a;
+      --bg-surface-2: #1e293b;
+      --bg-surface-hover: #273549;
+      --bg-header: rgba(15, 23, 42, 0.94);
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-soft: #cbd5e1;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --primary-text: #a5b4fc;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.12);
+      --success-border: rgba(16, 185, 129, 0.35);
+      --success-text: #6ee7b7;
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-border: rgba(245, 158, 11, 0.35);
+      --warn-text: #fcd34d;
+      --danger: #f43f5e;
+      --danger-hover: #e11d48;
+      --danger-text: #fda4af;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --overlay: rgba(2, 6, 23, 0.72);
+    }
+
+    [data-theme="light"] {
+      --bg-page: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #f8fafc;
+      --bg-surface-hover: #e2e8f0;
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-soft: #334155;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-text: #4338ca;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --success-text: #047857;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #b45309;
+      --danger: #e11d48;
+      --danger-hover: #be123c;
+      --danger-text: #be123c;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --overlay: rgba(15, 23, 42, 0.55);
+    }
+
+    /* =====================================================================
+       2. RESET & BASE STYLES
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", "Hind Siliguri", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.45;
+      min-height: 100vh;
+      padding-bottom: 84px;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       3. STORAGE WARNING BANNER (Android content:// fallback notice)
+       ===================================================================== */
+    .storage-banner {
+      background: var(--warn-bg);
+      border-bottom: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 12px;
+      padding: 10px 14px;
+    }
+
+    .storage-banner-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .storage-banner-close {
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.15);
+      color: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       4. HEADER & DESKTOP TABS
+       ===================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-header);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .desktop-tabs {
+      display: none;
+      gap: 8px;
+      padding: 8px 0 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .desktop-tab-btn {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: transparent;
+      transition: all 0.15s ease;
+    }
+
+    .desktop-tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* =====================================================================
+       5. MAIN CONTENT CARDS & SECTIONS
+       ===================================================================== */
+    .main-wrap {
+      padding-top: 14px;
+    }
+
+    .section-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .panel-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .panel-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Quick Lookup Horizontal Strip */
+    .quick-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .quick-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .ql-pill {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 12px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ql-pill:active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .dot-has-note {
+      background: var(--success);
+    }
+
+    .dot-empty {
+      background: var(--text-muted);
+      opacity: 0.45;
+    }
+
+    /* Day Selector */
+    .tomorrow-btn {
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .day-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .day-pill {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 4px;
+      border-radius: 12px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+
+    .day-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .day-bn {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .day-en {
+      font-size: 10px;
+      opacity: 0.78;
+      margin-top: 2px;
+    }
+
+    .today-dot {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--warn);
+    }
+
+    /* Progress Bar */
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .progress-label {
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    .progress-count {
+      color: var(--primary-text);
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--bg-surface-2);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      transition: width 0.25s ease;
+    }
+
+    /* =====================================================================
+       6. CLASS CARDS
+       ===================================================================== */
+    .class-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-color, var(--primary));
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .card-top {
+      padding: 14px 14px 10px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-top-left {
+      min-width: 0;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .code-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+
+    .period-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    .tutorial-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+
+    .teacher-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .course-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary-text);
+      margin-top: 2px;
+    }
+
+    .room-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Previous Topic Prep Box */
+    .prep-box {
+      margin: 0 14px 12px;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-2);
+    }
+
+    .prep-box.state-pending {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+
+    .prep-box.state-done {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .prep-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 11px;
+    }
+
+    .prep-box-label {
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .prep-box.state-pending .prep-box-label {
+      color: var(--warn-text);
+    }
+
+    .prep-box.state-done .prep-box-label {
+      color: var(--success-text);
+    }
+
+    .prep-date {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .prep-topic-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .prep-topic-title.done {
+      text-decoration: line-through;
+      opacity: 0.75;
+    }
+
+    .prep-detail {
+      font-size: 12.5px;
+      color: var(--text-soft);
+      white-space: pre-line;
+      margin-bottom: 4px;
+    }
+
+    .prep-questions {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 12px;
+      color: var(--text-soft);
+      white-space: pre-line;
+    }
+
+    .prep-questions-label {
+      color: var(--danger-text);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .prep-empty {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .prep-toggle-btn {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .prep-toggle-btn.done {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    /* Card Footer */
+    .card-footer {
+      padding: 11px 14px;
+      background: var(--bg-surface-2);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .next-class-text {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .next-class-text strong {
+      color: var(--text-soft);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:active {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .btn-danger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: var(--danger);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* =====================================================================
+       7. TEACHERS GRID & FULL ROUTINE TABLE
+       ===================================================================== */
+    .teachers-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .teacher-card {
+      text-align: left;
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-color, var(--primary));
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .teacher-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .teacher-stats {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .teacher-latest-box {
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .teacher-latest-kicker {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .teacher-latest-val {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Routine Table */
+    .routine-head-center {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .routine-head-center h2 {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .routine-head-center p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+    }
+
+    table.routine-table {
+      width: 100%;
+      min-width: 760px;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      text-align: center;
+    }
+
+    table.routine-table th,
+    table.routine-table td {
+      padding: 8px 6px;
+      border: 1px solid var(--border);
+    }
+
+    table.routine-table thead th {
+      background: var(--bg-surface-2);
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    table.routine-table .day-col {
+      background: var(--bg-surface-2);
+      font-weight: 700;
+      text-align: left;
+      padding-left: 10px;
+      white-space: nowrap;
+    }
+
+    table.routine-table .leisure-col {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      font-weight: 800;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      letter-spacing: 3px;
+    }
+
+    table.dir-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    table.dir-table th,
+    table.dir-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    table.dir-table thead th {
+      background: var(--bg-surface-2);
+      font-weight: 700;
+    }
+
+    /* =====================================================================
+       8. MOBILE BOTTOM NAVIGATION
+       ===================================================================== */
+    .mobile-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: var(--bg-header);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .mobile-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .mobile-tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 7px 4px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .mobile-tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+
+    .mobile-tab-icon {
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    /* =====================================================================
+       9. MODALS & FORMS
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: var(--overlay);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px 22px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-header {
+      padding: 15px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .modal-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--bg-surface-2);
+      color: var(--text-muted);
+      font-size: 16px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .callout-info {
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary);
+      color: var(--primary-text);
+      font-size: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    .form-input,
+    .form-textarea,
+    .form-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-2);
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus,
+    .form-select:focus {
+      border-color: var(--primary);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    /* History item inside Teacher Modal */
+    .history-item {
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .history-item-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .status-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-pill.done {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .status-pill.pending {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .history-item-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .text-link-btn {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 6px;
+    }
+
+    .text-link-edit {
+      color: var(--primary-text);
+    }
+
+    .text-link-del {
+      color: var(--danger-text);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: var(--text-main);
+      color: var(--bg-page);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    /* =====================================================================
+       10. RESPONSIVE BREAKPOINTS
+       ===================================================================== */
+    @media (min-width: 640px) {
+      body {
+        padding-bottom: 32px;
+      }
+      .desktop-tabs {
+        display: flex;
+      }
+      .mobile-nav {
+        display: none;
+      }
+      .teachers-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+      .modal-sheet {
+        border-radius: 20px;
+      }
+      .toast {
+        bottom: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STORAGE WARNING BANNER ==================== -->
+  <div id="storageBanner" class="storage-banner hidden">
+    <div class="storage-banner-inner">
+      <span>⚠️ ফাইল ম্যানেজার (content://) থেকে ওপেন করায় ব্রাউজার স্থায়ী সেভ ব্লক করেছে। এখন সব ফিচার কাজ করবে, তবে স্থায়ী সেভের জন্য GitHub Pages/Netlify বা APK হিসেবে ব্যবহার করুন।</span>
+      <button type="button" id="dismissBannerBtn" class="storage-banner-close" aria-label="Close">✕</button>
+    </div>
+  </div>
+
+  <!-- ==================== TOP HEADER ==================== -->
+  <header class="app-header">
+    <div class="container">
+      <div class="header-row">
+        <div class="brand">
+          <div class="brand-badge">PS</div>
+          <div class="brand-text">
+            <h1 class="brand-title">Class Prep Tracker</h1>
+            <p class="brand-sub">Political Science (H-2) • Dinajpur Govt. College</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="openBackupBtn" class="icon-btn" title="Backup & Restore" aria-label="Backup and Restore">💾</button>
+          <button type="button" id="themeToggleBtn" class="icon-btn" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">☀️</button>
+        </div>
+      </div>
+
+      <!-- Desktop Top Tabs -->
+      <div class="desktop-tabs" id="desktopTabs">
+        <button type="button" class="desktop-tab-btn active" data-action="switch-tab" data-tab="daily">📅 বার অনুযায়ী (Daily Prep)</button>
+        <button type="button" class="desktop-tab-btn" data-action="switch-tab" data-tab="teachers">👨‍🏫 শিক্ষক ও হিস্ট্রি</button>
+        <button type="button" class="desktop-tab-btn" data-action="switch-tab" data-tab="routine">📋 পূর্ণাঙ্গ রুটিন</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="container main-wrap">
+
+    <!-- ========== TAB 1: DAILY PREP ========== -->
+    <section id="tab-daily" class="section-stack">
+      <!-- 1-Tap Quick Lookup Bar -->
+      <div class="panel">
+        <div class="panel-header-row">
+          <div class="panel-kicker"><span>⚡</span><span>হঠাৎ ক্লাস / কুইক লুকআপ</span></div>
+          <span class="panel-hint">১ ট্যাপেই আগের পড়া দেখুন</span>
+        </div>
+        <div id="quickLookupStrip" class="quick-strip"></div>
+      </div>
+
+      <!-- Day Selector & Progress -->
+      <div class="panel">
+        <div class="panel-header-row">
+          <span class="panel-hint" style="font-weight:700;text-transform:uppercase;">বার নির্বাচন করুন</span>
+          <button type="button" id="tomorrowPrepBtn" class="tomorrow-btn">⏭️ আগামীকালের প্রস্তুতি</button>
+        </div>
+        <div id="dayPillsContainer" class="day-grid"></div>
+        <div class="progress-meta">
+          <span id="progressLabel" class="progress-label">আজকের প্রস্তুতি অগ্রগতি</span>
+          <span id="progressCount" class="progress-count">0 / 0</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressBarFill" class="progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Daily Class Cards -->
+      <div id="dailyClassesContainer" class="section-stack"></div>
+    </section>
+
+    <!-- ========== TAB 2: TEACHERS & HISTORY ========== -->
+    <section id="tab-teachers" class="section-stack hidden">
+      <div class="panel">
+        <h2 style="font-size:16px;font-weight:700;">শিক্ষক ও বিষয়সমূহ</h2>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:3px;">
+          যেকোনো শিক্ষক বা বিষয়ে ট্যাপ করে সব পুরনো নোট, হিস্ট্রি এবং ডিসপ্লে/কোর্সের নাম এডিট করুন।
+        </p>
+      </div>
+      <div id="teachersGridContainer" class="teachers-grid"></div>
+    </section>
+
+    <!-- ========== TAB 3: FULL ROUTINE ========== -->
+    <section id="tab-routine" class="section-stack hidden">
+      <div class="panel">
+        <div class="routine-head-center">
+          <h2>DEPARTMENT OF POLITICAL SCIENCE</h2>
+          <p style="font-weight:600;color:var(--text-soft);">Dinajpur Government College</p>
+          <p>Class Routine (Honours 2nd Year) • Session: 2024-25 • Effective from 08/12/2026</p>
+        </div>
+        <div class="table-scroll">
+          <table class="routine-table">
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>1st<br/><span style="font-weight:400;font-size:10px;">9:00-9:45</span></th>
+                <th>2nd<br/><span style="font-weight:400;font-size:10px;">9:50-10:35</span></th>
+                <th>3rd<br/><span style="font-weight:400;font-size:10px;">10:40-11:25</span></th>
+                <th>4th<br/><span style="font-weight:400;font-size:10px;">11:30-12:15</span></th>
+                <th>5th<br/><span style="font-weight:400;font-size:10px;">12:20-01:05</span></th>
+                <th>Break</th>
+                <th>6th<br/><span style="font-weight:400;font-size:10px;">01:40-02:30</span></th>
+                <th>7th<br/><span style="font-weight:400;font-size:10px;">02:30-03:20</span></th>
+                <th>8th<br/><span style="font-weight:400;font-size:10px;">03:20-04:10</span><br/><span style="font-size:9px;color:var(--primary-text);">Tutorial</span></th>
+                <th>9th<br/><span style="font-weight:400;font-size:10px;">04:10-05:00</span><br/><span style="font-size:9px;color:var(--primary-text);">Tutorial</span></th>
+              </tr>
+            </thead>
+            <tbody id="fullRoutineTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 style="font-size:14px;font-weight:700;margin-bottom:10px;">Teacher's Name &amp; Designation</h3>
+        <div class="table-scroll">
+          <table class="dir-table">
+            <thead>
+              <tr>
+                <th style="width:44px;text-align:center;">SL</th>
+                <th style="width:60px;text-align:center;">Abbr</th>
+                <th>Full Name</th>
+                <th>Designation</th>
+              </tr>
+            </thead>
+            <tbody id="teacherDirectoryTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MOBILE BOTTOM NAV ==================== -->
+  <nav class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-grid">
+      <button type="button" class="mobile-tab-btn active" data-action="switch-tab" data-tab="daily">
+        <span class="mobile-tab-icon">📅</span>
+        <span>বার অনুযায়ী</span>
+      </button>
+      <button type="button" class="mobile-tab-btn" data-action="switch-tab" data-tab="teachers">
+        <span class="mobile-tab-icon">👨‍🏫</span>
+        <span>শিক্ষক ও হিস্ট্রি</span>
+      </button>
+      <button type="button" class="mobile-tab-btn" data-action="switch-tab" data-tab="routine">
+        <span class="mobile-tab-icon">📋</span>
+        <span>রুটিন</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODAL: QUICK LOOKUP ==================== -->
+  <div id="quickLookupModal" class="modal-backdrop hidden" data-modal="quickLookupModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 id="qlTeacherName" class="modal-title"></h3>
+          <p id="qlCourseName" class="modal-sub"></p>
+        </div>
+        <button type="button" class="modal-close" data-action="close-modal" data-modal="quickLookupModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="qlLatestTopicBox"></div>
+        <button type="button" id="qlAddExtraBtn" class="btn-primary btn-full">+ এক্সট্রা/আজকের ক্লাসের পড়া যোগ করুন</button>
+        <button type="button" id="qlOpenHistoryBtn" class="btn-secondary btn-full">সব পুরনো নোট ও হিস্ট্রি দেখুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD / EDIT TOPIC ==================== -->
+  <div id="topicModal" class="modal-backdrop hidden" data-modal="topicModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 id="topicModalTitle" class="modal-title">আজকের ক্লাসের পড়া যোগ করুন</h3>
+          <p id="topicModalSubtitle" class="modal-sub"></p>
+        </div>
+        <button type="button" class="modal-close" data-action="close-modal" data-modal="topicModal">✕</button>
+      </div>
+      <form id="topicForm" class="modal-body">
+        <input type="hidden" id="topicTeacherId" />
+        <input type="hidden" id="topicNoteId" />
+
+        <div class="callout-info">
+          <div id="nextClassCalloutText" style="font-weight:700;">পরবর্তী ক্লাস হিসাব করা হচ্ছে...</div>
+          <div style="font-size:11px;opacity:0.85;margin-top:2px;">এই টপিকটি ওই ক্লাসের আগে "আগের ক্লাসের পড়া" হিসেবে অটোমেটিক দেখাবে।</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="topicTitleInput">টপিকের নাম / অধ্যায় *</label>
+          <input type="text" id="topicTitleInput" class="form-input" required placeholder="যেমন: প্লেটোর আদর্শ রাষ্ট্র বা অধ্যায় ৩" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="topicDetailsInput">পৃষ্ঠা নম্বর / রেফারেন্স (ঐচ্ছিক)</label>
+          <textarea id="topicDetailsInput" class="form-textarea" rows="2" placeholder="যেমন: পৃষ্ঠা ৪৫-৫২, হ্যান্ডনোট থেকে পড়িয়েছেন..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="topicQuestionsInput">সম্ভাব্য প্রশ্ন / নোট (ঐচ্ছিক)</label>
+          <textarea id="topicQuestionsInput" class="form-textarea" rows="2" placeholder="যেমন: ১. ন্যায়বিচার কী? ২. শিক্ষা ব্যবস্থার ধাপ..."></textarea>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="topicClassTypeSelect">ক্লাসের ধরন / বার</label>
+            <select id="topicClassTypeSelect" class="form-select">
+              <option value="Sunday">রবিবার (রেগুলার)</option>
+              <option value="Monday">সোমবার (রেগুলার)</option>
+              <option value="Tuesday">মঙ্গলবার (রেগুলার)</option>
+              <option value="Wednesday">বুধবার (রেগুলার)</option>
+              <option value="Thursday">বৃহস্পতিবার (রেগুলার)</option>
+              <option value="Extra">⚡ এক্সট্রা / রিশিডিউল ক্লাস</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="topicDateInput">তারিখ</label>
+            <input type="date" id="topicDateInput" class="form-input" />
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" data-action="close-modal" data-modal="topicModal">বাতিল</button>
+          <button type="submit" class="btn-primary">সংরক্ষণ করুন</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: TEACHER DETAIL & HISTORY ==================== -->
+  <div id="teacherDetailModal" class="modal-backdrop hidden" data-modal="teacherDetailModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 id="tdModalName" class="modal-title"></h3>
+          <p id="tdModalDesignation" class="modal-sub"></p>
+        </div>
+        <button type="button" class="modal-close" data-action="close-modal" data-modal="teacherDetailModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="panel" style="padding:12px;background:var(--bg-surface-2);">
+          <div class="form-group" style="margin-bottom:10px;">
+            <label class="form-label" for="customNameInput">ডিসপ্লে নাম (যেমন: Murtaza Sir, Nishi Ma'am)</label>
+            <input type="text" id="customNameInput" class="form-input" style="background:var(--bg-surface);" />
+          </div>
+          <div class="form-group" style="margin-bottom:10px;">
+            <label class="form-label" for="customCourseInput">কোর্সের নাম (ঐচ্ছিক, যেমন: Political Theory)</label>
+            <input type="text" id="customCourseInput" class="form-input" style="background:var(--bg-surface);" placeholder="কোর্সের নাম লিখুন..." />
+          </div>
+          <button type="button" id="saveTeacherMetaBtn" class="btn-primary btn-full">নাম ও কোর্স সেভ করুন</button>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <h4 style="font-size:14px;font-weight:700;">সংরক্ষিত টপিক হিস্ট্রি</h4>
+          <button type="button" id="tdAddNoteBtn" class="tomorrow-btn">+ নতুন টপিক</button>
+        </div>
+
+        <div id="tdNotesList" class="section-stack" style="gap:10px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: BACKUP & RESTORE ==================== -->
+  <div id="backupModal" class="modal-backdrop hidden" data-modal="backupModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">ব্যাকআপ ও রিস্টোর (JSON)</h3>
+          <p class="modal-sub">সব নোট ও সেটিংস সংরক্ষণ বা রিস্টোর করুন</p>
+        </div>
+        <button type="button" class="modal-close" data-action="close-modal" data-modal="backupModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <button type="button" id="exportJsonBtn" class="btn-primary btn-full">⬇️ JSON ফাইল ডাউনলোড করুন</button>
+        <button type="button" id="copyJsonBtn" class="btn-secondary btn-full">📋 JSON টেক্সট কপি করুন</button>
+
+        <div style="border-top:1px solid var(--border);padding-top:12px;">
+          <label class="form-label" for="importJsonTextarea">JSON পেস্ট করে রিস্টোর করুন</label>
+          <textarea id="importJsonTextarea" class="form-textarea" rows="3" placeholder='{"notes": [...]}' style="margin-top:6px;margin-bottom:8px;font-size:12px;"></textarea>
+          <div class="form-row-2">
+            <button type="button" id="importTextBtn" class="btn-primary">টেক্সট থেকে রিস্টোর</button>
+            <button type="button" id="triggerImportFileBtn" class="btn-secondary">⬆️ ফাইল থেকে রিস্টোর</button>
+          </div>
+          <input type="file" id="importJsonFileInput" accept=".json,application/json" class="hidden" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: DELETE CONFIRMATION ==================== -->
+  <div id="confirmDeleteModal" class="modal-backdrop hidden" data-modal="confirmDeleteModal">
+    <div class="modal-sheet" style="max-width:380px;">
+      <div class="modal-header">
+        <h3 class="modal-title" style="color:var(--danger-text);">নোটটি মুছে ফেলবেন?</h3>
+        <button type="button" class="modal-close" data-action="close-modal" data-modal="confirmDeleteModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13px;color:var(--text-muted);">এই টপিকটি মুছে ফেললে আর ফিরিয়ে আনা যাবে না।</p>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" data-action="close-modal" data-modal="confirmDeleteModal">না, থাক</button>
+          <button type="button" id="confirmDeleteBtn" class="btn-danger">হ্যাঁ, মুছে ফেলুন</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- ==================== APPLICATION SCRIPT (100% Vanilla JS) ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================================
+      // 1. SAFE STORAGE WRAPPER (Fixes Android content:// SecurityError)
+      // =====================================================================
+      var memoryStore = {};
+      var storageAvailable = false;
+
+      function testStorage() {
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            var testKey = '__prep_tracker_test__';
+            window.localStorage.setItem(testKey, '1');
+            window.localStorage.removeItem(testKey);
+            return true;
+          }
+        } catch (e) {
+          return false;
+        }
+        return false;
+      }
+
+      storageAvailable = testStorage();
+
+      var safeStorage = {
+        getItem: function (key) {
+          if (storageAvailable) {
+            try {
+              return window.localStorage.getItem(key);
+            } catch (e) {
+              storageAvailable = false;
+            }
+          }
+          return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+        },
+        setItem: function (key, value) {
+          memoryStore[key] = String(value);
+          if (storageAvailable) {
+            try {
+              window.localStorage.setItem(key, String(value));
+            } catch (e) {
+              storageAvailable = false;
+            }
+          }
+        },
+        removeItem: function (key) {
+          delete memoryStore[key];
+          if (storageAvailable) {
+            try {
+              window.localStorage.removeItem(key);
+            } catch (e) {
+              storageAvailable = false;
+            }
+          }
+        }
+      };
+
+      // =====================================================================
+      // 2. STATIC DATA: DAYS, PERIODS, TEACHERS, ROUTINE
+      // =====================================================================
+      var DAYS = [
+        { id: 'Sunday',    bn: 'রবি',   shortEn: 'Sun', jsDay: 0 },
+        { id: 'Monday',    bn: 'সোম',   shortEn: 'Mon', jsDay: 1 },
+        { id: 'Tuesday',   bn: 'মঙ্গল', shortEn: 'Tue', jsDay: 2 },
+        { id: 'Wednesday', bn: 'বুধ',   shortEn: 'Wed', jsDay: 3 },
+        { id: 'Thursday',  bn: 'বৃহঃ',  shortEn: 'Thu', jsDay: 4 }
+      ];
+
+      var PERIODS = {
+        1: { label: '1st Period', time: '9:00-9:45',   tutorial: false },
+        2: { label: '2nd Period', time: '9:50-10:35',  tutorial: false },
+        3: { label: '3rd Period', time: '10:40-11:25', tutorial: false },
+        4: { label: '4th Period', time: '11:30-12:15', tutorial: false },
+        5: { label: '5th Period', time: '12:20-01:05', tutorial: false },
+        6: { label: '6th Period', time: '01:40-02:30', tutorial: false },
+        7: { label: '7th Period', time: '02:30-03:20', tutorial: false },
+        8: { label: '8th Period', time: '03:20-04:10', tutorial: true  },
+        9: { label: '9th Period', time: '04:10-05:00', tutorial: true  }
+      };
+
+      var TEACHER_ORDER = ['MA', 'RI', 'NS', 'TR', 'AL', 'RH', 'MR', 'SN', 'Economics', 'Sociology', 'English'];
+
+      var TEACHERS = {
+        MA:        { id: 'MA',        code: 'MA',  sl: 1,    shortName: 'Murtaza Sir',    fullName: 'Mohd. Murtaza Ali',           designation: 'Professor',           color: '#6366f1' },
+        RI:        { id: 'RI',        code: 'RI',  sl: 2,    shortName: 'Rakibul Sir',    fullName: 'Md. Rakibul Islam',           designation: 'Professor',           color: '#3b82f6' },
+        NS:        { id: 'NS',        code: 'NS',  sl: 3,    shortName: 'Siddiq Sir',     fullName: 'Mahammad Nure Alam Siddique', designation: 'Associate Professor', color: '#10b981' },
+        TR:        { id: 'TR',        code: 'TR',  sl: 4,    shortName: 'Topon Sir',      fullName: 'Topon Kumar Roy',             designation: 'Assistant Professor', color: '#f59e0b' },
+        AL:        { id: 'AL',        code: 'AL',  sl: 5,    shortName: "Ashalata Ma'am", fullName: 'Asha Lata Roy',               designation: 'Assistant Professor', color: '#f43f5e' },
+        RH:        { id: 'RH',        code: 'RH',  sl: 6,    shortName: 'Rubayat Sir',    fullName: 'Md Rubayat Hasan',            designation: 'Assistant Professor', color: '#a855f7' },
+        MR:        { id: 'MR',        code: 'MR',  sl: 7,    shortName: 'Matlubur Sir',   fullName: 'Md. Matlubur Rahman',         designation: 'Lecturer',            color: '#14b8a6' },
+        SN:        { id: 'SN',        code: 'SN',  sl: 8,    shortName: "Nishi Ma'am",    fullName: 'Mosa. Samsunnahar',           designation: 'Lecturer',            color: '#ec4899' },
+        Economics: { id: 'Economics', code: 'ECO', sl: null, shortName: 'Economics',      fullName: 'Economics (Non-Major)',       designation: 'Subject',             color: '#06b6d4' },
+        Sociology: { id: 'Sociology', code: 'SOC', sl: null, shortName: 'Sociology',      fullName: 'Sociology (Non-Major)',       designation: 'Subject',             color: '#f97316' },
+        English:   { id: 'English',   code: 'ENG', sl: null, shortName: 'English',        fullName: 'English (Compulsory)',        designation: 'Subject',             color: '#8b5cf6' }
+      };
+
+      var SCHEDULE = {
+        Sunday: [
+          { period: 2, teacherId: 'RI',        room: '4303' },
+          { period: 3, teacherId: 'MR',        room: '4303' },
+          { period: 5, teacherId: 'Economics', room: '-'    },
+          { period: 6, teacherId: 'RI',        room: '4303' },
+          { period: 8, teacherId: 'MA',        room: '4303' }
+        ],
+        Monday: [
+          { period: 2, teacherId: 'MR',        room: '4303' },
+          { period: 3, teacherId: 'Sociology', room: '-'    },
+          { period: 4, teacherId: 'TR',        room: '4303' },
+          { period: 5, teacherId: 'Economics', room: '-'    },
+          { period: 7, teacherId: 'MA',        room: '4302' },
+          { period: 9, teacherId: 'RI',        room: '302'  }
+        ],
+        Tuesday: [
+          { period: 2, teacherId: 'Sociology', room: '-'    },
+          { period: 3, teacherId: 'AL',        room: '4303' },
+          { period: 4, teacherId: 'RH',        room: '4303' },
+          { period: 5, teacherId: 'English',   room: '-'    },
+          { period: 6, teacherId: 'RI',        room: '4303' },
+          { period: 8, teacherId: 'RI',        room: '4303' }
+        ],
+        Wednesday: [
+          { period: 2, teacherId: 'RH',        room: '4303' },
+          { period: 4, teacherId: 'SN',        room: '4303' },
+          { period: 5, teacherId: 'TR',        room: '4303' },
+          { period: 7, teacherId: 'AL',        room: '4302' },
+          { period: 8, teacherId: 'AL',        room: '4302' },
+          { period: 9, teacherId: 'SN',        room: '4303' }
+        ],
+        Thursday: [
+          { period: 2, teacherId: 'MA',        room: '4303' },
+          { period: 3, teacherId: 'SN',        room: '4303' },
+          { period: 5, teacherId: 'NS',        room: '4303' },
+          { period: 6, teacherId: 'RI',        room: '4302' },
+          { period: 8, teacherId: 'NS',        room: '4303' },
+          { period: 9, teacherId: 'SN',        room: '4303' }
+        ]
+      };
+
+      // =====================================================================
+      // 3. STATE MANAGEMENT
+      // =====================================================================
+      var STORAGE_KEY = 'dgc_polsci_h2_prep_tracker_v2';
+      var THEME_KEY = 'dgc_polsci_h2_theme';
+
+      var appState = {
+        notes: [],
+        preparedMap: {},
+        courseNames: {},
+        customNames: {}
+      };
+
+      var activeTab = 'daily';
+      var selectedDay = getDefaultDay();
+      var activeQuickLookupId = null;
+      var activeTeacherDetailId = null;
+      var pendingDeleteNoteId = null;
+      var toastTimer = null;
+
+      function loadState() {
+        try {
+          var raw = safeStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              appState.notes = Array.isArray(parsed.notes) ? parsed.notes : [];
+              appState.preparedMap = parsed.preparedMap && typeof parsed.preparedMap === 'object' ? parsed.preparedMap : {};
+              appState.courseNames = parsed.courseNames && typeof parsed.courseNames === 'object' ? parsed.courseNames : {};
+              appState.customNames = parsed.customNames && typeof parsed.customNames === 'object' ? parsed.customNames : {};
+            }
+          }
+        } catch (e) {
+          // Ignore corrupted data
+        }
+      }
+
+      function saveState() {
+        try {
+          safeStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (e) {
+          // Safe fallback already handled
+        }
+      }
+
+      // =====================================================================
+      // 4. HELPERS
+      // =====================================================================
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getDefaultDay() {
+        var jsDay = new Date().getDay();
+        for (var i = 0; i < DAYS.length; i++) {
+          if (DAYS[i].jsDay === jsDay) return DAYS[i].id;
+        }
+        return 'Sunday';
+      }
+
+      function getTomorrowDay() {
+        var nextJsDay = (new Date().getDay() + 1) % 7;
+        for (var i = 0; i < DAYS.length; i++) {
+          if (DAYS[i].jsDay === nextJsDay) return DAYS[i].id;
+        }
+        return 'Sunday';
+      }
+
+      function getTodayIsoDate() {
+        var d = new Date();
+        var yyyy = d.getFullYear();
+        var mm = String(d.getMonth() + 1).padStart(2, '0');
+        var dd = String(d.getDate()).padStart(2, '0');
+        return yyyy + '-' + mm + '-' + dd;
+      }
+
+      function getDayBn(dayId) {
+        for (var i = 0; i < DAYS.length; i++) {
+          if (DAYS[i].id === dayId) return DAYS[i].bn + 'বার';
+        }
+        return dayId;
+      }
+
+      function getTeacherDisplayName(teacherId) {
+        var custom = appState.customNames[teacherId];
+        if (custom && custom.trim()) return custom.trim();
+        return TEACHERS[teacherId] ? TEACHERS[teacherId].shortName : teacherId;
+      }
+
+      function getNotesForTeacher(teacherId) {
+        return appState.notes
+          .filter(function (n) { return n.teacherId === teacherId; })
+          .sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+      }
+
+      function getLatestNoteForTeacher(teacherId) {
+        var list = getNotesForTeacher(teacherId);
+        return list.length > 0 ? list[0] : null;
+      }
+
+      function getWeeklyClassCount(teacherId) {
+        var count = 0;
+        for (var i = 0; i < DAYS.length; i++) {
+          var clsList = SCHEDULE[DAYS[i].id] || [];
+          for (var j = 0; j < clsList.length; j++) {
+            if (clsList[j].teacherId === teacherId) count++;
+          }
+        }
+        return count;
+      }
+
+      function findNextClass(teacherId, fromDayId, fromPeriod) {
+        var startIdx = 0;
+        for (var i = 0; i < DAYS.length; i++) {
+          if (DAYS[i].id === fromDayId) {
+            startIdx = i;
+            break;
+          }
+        }
+
+        for (var offset = 0; offset <= DAYS.length; offset++) {
+          var idx = (startIdx + offset) % DAYS.length;
+          var dayObj = DAYS[idx];
+          var clsList = SCHEDULE[dayObj.id] || [];
+          for (var j = 0; j < clsList.length; j++) {
+            var cls = clsList[j];
+            if (cls.teacherId !== teacherId) continue;
+            if (offset === 0 && cls.period <= (fromPeriod || 0)) continue;
+            var pInfo = PERIODS[cls.period];
+            return {
+              dayId: dayObj.id,
+              dayBn: dayObj.bn,
+              periodLabel: pInfo.label,
+              time: pInfo.time,
+              room: cls.room
+            };
+          }
+        }
+        return null;
+      }
+
+      function formatNoteDate(note) {
+        var prefix = note.isExtra ? '⚡ এক্সট্রা ক্লাস' : (note.taughtDay ? getDayBn(note.taughtDay) : '');
+        var datePart = note.dateStr || '';
+        if (prefix && datePart) return prefix + ' • ' + datePart;
+        return prefix || datePart || '';
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.add('hidden');
+        }, 2500);
+      }
+
+      // =====================================================================
+      // 5. RENDER FUNCTIONS
+      // =====================================================================
+      function renderAll() {
+        renderQuickLookupStrip();
+        renderDayPills();
+        renderDailyClasses();
+        renderTeachersGrid();
+        renderFullRoutine();
+        if (activeQuickLookupId) renderQuickLookupContent(activeQuickLookupId);
+        if (activeTeacherDetailId) renderTeacherDetailNotes(activeTeacherDetailId);
+      }
+
+      function renderQuickLookupStrip() {
+        var container = document.getElementById('quickLookupStrip');
+        var html = '';
+        for (var i = 0; i < TEACHER_ORDER.length; i++) {
+          var tid = TEACHER_ORDER[i];
+          var displayName = getTeacherDisplayName(tid);
+          var hasNote = !!getLatestNoteForTeacher(tid);
+          html += '<button type="button" class="ql-pill" data-action="quick-lookup" data-id="' + escapeHtml(tid) + '">' +
+            '<span class="dot ' + (hasNote ? 'dot-has-note' : 'dot-empty') + '"></span>' +
+            '<span>' + escapeHtml(displayName) + '</span>' +
+            '</button>';
+        }
+        container.innerHTML = html;
+      }
+
+      function renderDayPills() {
+        var container = document.getElementById('dayPillsContainer');
+        var todayId = getDefaultDay();
+        var html = '';
+        for (var i = 0; i < DAYS.length; i++) {
+          var d = DAYS[i];
+          var isSelected = d.id === selectedDay;
+          var isToday = d.id === todayId;
+          html += '<button type="button" class="day-pill' + (isSelected ? ' active' : '') + '" data-action="select-day" data-day="' + escapeHtml(d.id) + '">' +
+            '<span class="day-bn">' + escapeHtml(d.bn) + '</span>' +
+            '<span class="day-en">' + escapeHtml(d.shortEn) + '</span>' +
+            (isToday ? '<span class="today-dot"></span>' : '') +
+            '</button>';
+        }
+        container.innerHTML = html;
+      }
+
+      function renderDailyClasses() {
+        var container = document.getElementById('dailyClassesContainer');
+        var classes = SCHEDULE[selectedDay] || [];
+        var totalWithNotes = 0;
+        var preparedCount = 0;
+        var html = '';
+
+        for (var i = 0; i < classes.length; i++) {
+          var cls = classes[i];
+          var t = TEACHERS[cls.teacherId];
+          var displayName = getTeacherDisplayName(cls.teacherId);
+          var pInfo = PERIODS[cls.period];
+          var latestNote = getLatestNoteForTeacher(cls.teacherId);
+          var customCourse = appState.courseNames[cls.teacherId] || '';
+          var nextCls = findNextClass(cls.teacherId, selectedDay, cls.period);
+
+          var isDone = false;
+          if (latestNote) {
+            totalWithNotes++;
+            isDone = !!appState.preparedMap[latestNote.id];
+            if (isDone) preparedCount++;
+          }
+
+          var nextText = nextCls
+            ? (nextCls.dayId + ' (' + nextCls.dayBn + '), ' + nextCls.periodLabel + ' • ' + nextCls.time)
+            : 'আগামী সপ্তাহে';
+
+          var prepStateClass = latestNote ? (isDone ? ' state-done' : ' state-pending') : '';
+
+          html += '<article class="class-card" style="--accent-color:' + escapeHtml(t.color) + '">';
+          html += '<div class="card-top">';
+          html += '  <div class="card-top-left">';
+          html += '    <div class="meta-badges">';
+          html += '      <span class="code-badge">' + escapeHtml(t.code) + '</span>';
+          html += '      <span class="period-text">' + escapeHtml(pInfo.label + ' • ' + pInfo.time) + '</span>';
+          if (pInfo.tutorial) {
+            html += '    <span class="tutorial-badge">Tutorial / In-course</span>';
+          }
+          html += '    </div>';
+          html += '    <h3 class="teacher-title">' + escapeHtml(displayName) + '</h3>';
+          if (customCourse) {
+            html += '  <div class="course-sub">' + escapeHtml(customCourse) + '</div>';
+          }
+          html += '  </div>';
+          html += '  <span class="room-badge">Room: ' + escapeHtml(cls.room) + '</span>';
+          html += '</div>';
+
+          // Previous Class Prep Box
+          html += '<div class="prep-box' + prepStateClass + '">';
+          html += '  <div class="prep-box-head">';
+          html += '    <span class="prep-box-label">📖 আগের ক্লাসের পড়া (আজকের প্রস্তুতি)</span>';
+          if (latestNote) {
+            html += '  <span class="prep-date">' + escapeHtml(formatNoteDate(latestNote)) + '</span>';
+          }
+          html += '  </div>';
+
+          if (latestNote) {
+            html += '<div class="prep-topic-title' + (isDone ? ' done' : '') + '">' + escapeHtml(latestNote.title) + '</div>';
+            if (latestNote.details) {
+              html += '<div class="prep-detail">' + escapeHtml(latestNote.details) + '</div>';
+            }
+            if (latestNote.questions) {
+              html += '<div class="prep-questions"><span class="prep-questions-label">❓ সম্ভাব্য প্রশ্ন:</span>' + escapeHtml(latestNote.questions) + '</div>';
+            }
+            html += '<button type="button" class="prep-toggle-btn' + (isDone ? ' done' : '') + '" data-action="toggle-prep" data-note-id="' + escapeHtml(latestNote.id) + '">' +
+              (isDone ? '✅ পড়া হয়েছে' : '⬜ পড়া হয়েছে মার্ক করুন') +
+              '</button>';
+          } else {
+            html += '<div class="prep-empty">এখনো কোনো পূর্ববর্তী টপিক সংরক্ষণ করা হয়নি। আজকের ক্লাসের পড়া নিচে যোগ করুন।</div>';
+          }
+          html += '</div>';
+
+          // Footer
+          html += '<div class="card-footer">';
+          html += '  <div class="next-class-text"><strong>পরবর্তী ক্লাস:</strong> ' + escapeHtml(nextText) + '</div>';
+          html += '  <button type="button" class="btn-primary" data-action="add-topic" data-id="' + escapeHtml(cls.teacherId) + '" data-period="' + cls.period + '">+ আজকের পড়া যোগ করুন</button>';
+          html += '</div>';
+          html += '</article>';
+        }
+
+        container.innerHTML = html;
+
+        // Progress Bar Update
+        document.getElementById('progressLabel').textContent = getDayBn(selectedDay) + ' (' + selectedDay + ') — প্রস্তুতি অগ্রগতি';
+        document.getElementById('progressCount').textContent = preparedCount + ' / ' + totalWithNotes;
+        var pct = totalWithNotes > 0 ? Math.round((preparedCount / totalWithNotes) * 100) : 0;
+        document.getElementById('progressBarFill').style.width = pct + '%';
+      }
+
+      function renderTeachersGrid() {
+        var container = document.getElementById('teachersGridContainer');
+        var html = '';
+        for (var i = 0; i < TEACHER_ORDER.length; i++) {
+          var tid = TEACHER_ORDER[i];
+          var t = TEACHERS[tid];
+          var displayName = getTeacherDisplayName(tid);
+          var customCourse = appState.courseNames[tid] || '';
+          var weeklyCount = getWeeklyClassCount(tid);
+          var notesCount = getNotesForTeacher(tid).length;
+          var latestNote = getLatestNoteForTeacher(tid);
+
+          html += '<button type="button" class="teacher-card" style="--accent-color:' + escapeHtml(t.color) + '" data-action="open-teacher" data-id="' + escapeHtml(tid) + '">';
+          html += '  <div class="teacher-card-head">';
+          html += '    <span class="code-badge">' + escapeHtml(t.code) + '</span>';
+          html += '    <span class="teacher-stats">সপ্তাহে ' + weeklyCount + 'টি ক্লাস • ' + notesCount + 'টি নোট</span>';
+          html += '  </div>';
+          html += '  <div>';
+          html += '    <div class="teacher-title">' + escapeHtml(displayName) + '</div>';
+          if (customCourse) {
+            html += '  <div class="course-sub">' + escapeHtml(customCourse) + '</div>';
+          }
+          html += '  </div>';
+          html += '  <div class="teacher-latest-box">';
+          html += '    <div class="teacher-latest-kicker">সর্বশেষ টপিক</div>';
+          html += '    <div class="teacher-latest-val">' + (latestNote ? escapeHtml(latestNote.title) : '<span style="color:var(--text-muted);font-weight:400;font-style:italic;">কোনো নোট নেই</span>') + '</div>';
+          html += '  </div>';
+          html += '</button>';
+        }
+        container.innerHTML = html;
+      }
+
+      function renderFullRoutine() {
+        var tbody = document.getElementById('fullRoutineTableBody');
+        var html = '';
+        for (var i = 0; i < DAYS.length; i++) {
+          var day = DAYS[i];
+          var clsList = SCHEDULE[day.id] || [];
+          var byPeriod = {};
+          for (var j = 0; j < clsList.length; j++) {
+            byPeriod[clsList[j].period] = clsList[j];
+          }
+
+          html += '<tr>';
+          html += '<td class="day-col">' + escapeHtml(day.id) + ' <span style="font-weight:400;color:var(--text-muted);">(' + escapeHtml(day.bn) + ')</span></td>';
+
+          for (var p = 1; p <= 9; p++) {
+            if (p === 6 && i === 0) {
+              html += '<td rowspan="5" class="leisure-col">LEISURE</td>';
+            }
+            var c = byPeriod[p];
+            if (!c) {
+              html += '<td style="color:var(--text-muted);opacity:0.35;">—</td>';
+            } else {
+              var label = 'H-2-' + c.teacherId + (c.room !== '-' ? '-' + c.room : '');
+              html += '<td style="font-weight:700;">' + escapeHtml(label) + '</td>';
+            }
+          }
+          html += '</tr>';
+        }
+        tbody.innerHTML = html;
+
+        // Teacher Directory Table
+        var dirBody = document.getElementById('teacherDirectoryTableBody');
+        var dirHtml = '';
+        for (var k = 0; k < TEACHER_ORDER.length; k++) {
+          var t = TEACHERS[TEACHER_ORDER[k]];
+          if (t.sl === null) continue;
+          dirHtml += '<tr>' +
+            '<td style="text-align:center;">' + t.sl + '</td>' +
+            '<td style="text-align:center;font-weight:800;color:var(--primary-text);">' + escapeHtml(t.id) + '</td>' +
+            '<td style="font-weight:600;">' + escapeHtml(t.fullName) + '</td>' +
+            '<td style="color:var(--text-muted);">' + escapeHtml(t.designation) + '</td>' +
+            '</tr>';
+        }
+        dirBody.innerHTML = dirHtml;
+      }
+
+      // =====================================================================
+      // 6. MODALS
+      // =====================================================================
+      function showModal(id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.remove('hidden');
+      }
+
+      function hideModal(id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+        if (id === 'quickLookupModal') activeQuickLookupId = null;
+        if (id === 'teacherDetailModal') activeTeacherDetailId = null;
+        if (id === 'confirmDeleteModal') pendingDeleteNoteId = null;
+      }
+
+      function openQuickLookupModal(teacherId) {
+        activeQuickLookupId = teacherId;
+        renderQuickLookupContent(teacherId);
+        showModal('quickLookupModal');
+      }
+
+      function renderQuickLookupContent(teacherId) {
+        var displayName = getTeacherDisplayName(teacherId);
+        var customCourse = appState.courseNames[teacherId] || 'গত ক্লাসের সারসংক্ষেপ';
+        var latestNote = getLatestNoteForTeacher(teacherId);
+
+        document.getElementById('qlTeacherName').textContent = displayName;
+        document.getElementById('qlCourseName').textContent = customCourse;
+
+        var box = document.getElementById('qlLatestTopicBox');
+        if (latestNote) {
+          var isDone = !!appState.preparedMap[latestNote.id];
+          var html = '<div class="prep-box ' + (isDone ? 'state-done' : 'state-pending') + '" style="margin:0;">';
+          html += '  <div class="prep-box-head">';
+          html += '    <span class="prep-box-label">📖 গত ক্লাসে যা পড়িয়েছিলেন</span>';
+          html += '    <span class="prep-date">' + escapeHtml(formatNoteDate(latestNote)) + '</span>';
+          html += '  </div>';
+          html += '  <div class="prep-topic-title' + (isDone ? ' done' : '') + '">' + escapeHtml(latestNote.title) + '</div>';
+          if (latestNote.details) {
+            html += '<div class="prep-detail">' + escapeHtml(latestNote.details) + '</div>';
+          }
+          if (latestNote.questions) {
+            html += '<div class="prep-questions"><span class="prep-questions-label">❓ সম্ভাব্য প্রশ্ন:</span>' + escapeHtml(latestNote.questions) + '</div>';
+          }
+          html += '  <button type="button" class="prep-toggle-btn' + (isDone ? ' done' : '') + '" data-action="toggle-prep" data-note-id="' + escapeHtml(latestNote.id) + '">' +
+            (isDone ? '✅ পড়া হয়েছে' : '⬜ পড়া হয়েছে মার্ক করুন') +
+            '</button>';
+          html += '</div>';
+          box.innerHTML = html;
+        } else {
+          box.innerHTML = '<div class="prep-box" style="margin:0;text-align:center;padding:18px;">' +
+            '<div class="prep-empty">' + escapeHtml(displayName) + '-এর জন্য এখনো কোনো ক্লাসের পড়া যোগ করা হয়নি।</div>' +
+            '</div>';
+        }
+      }
+
+      function openTopicModal(opts) {
+        var teacherId = opts.teacherId;
+        var existingNote = opts.existingNote || null;
+        var dayId = opts.dayId || selectedDay;
+        var period = opts.period || 0;
+        var isExtraDefault = !!opts.isExtraDefault;
+
+        var t = TEACHERS[teacherId];
+        var displayName = getTeacherDisplayName(teacherId);
+
+        document.getElementById('topicTeacherId').value = teacherId;
+        document.getElementById('topicNoteId').value = existingNote ? existingNote.id : '';
+        document.getElementById('topicModalTitle').textContent = existingNote ? 'টপিক এডিট করুন' : 'আজকের ক্লাসের পড়া যোগ করুন';
+        document.getElementById('topicModalSubtitle').textContent = displayName + ' (' + t.code + ')';
+
+        document.getElementById('topicTitleInput').value = existingNote ? existingNote.title : '';
+        document.getElementById('topicDetailsInput').value = existingNote ? (existingNote.details || '') : '';
+        document.getElementById('topicQuestionsInput').value = existingNote ? (existingNote.questions || '') : '';
+
+        var typeSelect = document.getElementById('topicClassTypeSelect');
+        if (existingNote) {
+          typeSelect.value = existingNote.isExtra ? 'Extra' : (existingNote.taughtDay || dayId);
+        } else {
+          typeSelect.value = isExtraDefault ? 'Extra' : dayId;
+        }
+
+        document.getElementById('topicDateInput').value = (existingNote && existingNote.dateStr) ? existingNote.dateStr : getTodayIsoDate();
+
+        var nextCls = findNextClass(teacherId, dayId, period);
+        var nextText = nextCls
+          ? ('🔔 পরবর্তী ক্লাস: ' + nextCls.dayId + ' (' + nextCls.dayBn + '), ' + nextCls.periodLabel + ' • ' + nextCls.time)
+          : '🔔 পরবর্তী ক্লাস: আগামী সপ্তাহে';
+        document.getElementById('nextClassCalloutText').textContent = nextText;
+
+        showModal('topicModal');
+      }
+
+      function openTeacherDetailModal(teacherId) {
+        activeTeacherDetailId = teacherId;
+        var t = TEACHERS[teacherId];
+        var displayName = getTeacherDisplayName(teacherId);
+        document.getElementById('tdModalName').textContent = displayName + ' (' + t.code + ')';
+        document.getElementById('tdModalDesignation').textContent = t.fullName + ' • ' + t.designation;
+        document.getElementById('customNameInput').value = displayName;
+        document.getElementById('customCourseInput').value = appState.courseNames[teacherId] || '';
+
+        renderTeacherDetailNotes(teacherId);
+        showModal('teacherDetailModal');
+      }
+
+      function renderTeacherDetailNotes(teacherId) {
+        var listEl = document.getElementById('tdNotesList');
+        var notes = getNotesForTeacher(teacherId);
+        if (notes.length === 0) {
+          listEl.innerHTML = '<div class="prep-box" style="margin:0;text-align:center;padding:18px;"><div class="prep-empty">এই শিক্ষক/বিষয়ের জন্য এখনো কোনো টপিক লেখা হয়নি।</div></div>';
+          return;
+        }
+
+        var html = '';
+        for (var i = 0; i < notes.length; i++) {
+          var n = notes[i];
+          var isDone = !!appState.preparedMap[n.id];
+          html += '<div class="history-item">';
+          html += '  <div class="history-item-head">';
+          html += '    <div style="font-weight:700;font-size:14px;">' + escapeHtml(n.title) + '</div>';
+          html += '    <span class="status-pill ' + (isDone ? 'done' : 'pending') + '">' + (isDone ? 'পড়া হয়েছে' : 'বাকি আছে') + '</span>';
+          html += '  </div>';
+          if (n.details) {
+            html += '<div class="prep-detail" style="margin:0;">' + escapeHtml(n.details) + '</div>';
+          }
+          if (n.questions) {
+            html += '<div style="font-size:12px;color:var(--danger-text);white-space:pre-line;">❓ ' + escapeHtml(n.questions) + '</div>';
+          }
+          html += '  <div class="history-item-foot">';
+          html += '    <span>' + escapeHtml(formatNoteDate(n)) + '</span>';
+          html += '    <div>';
+          html += '      <button type="button" class="text-link-btn text-link-edit" data-action="edit-note" data-note-id="' + escapeHtml(n.id) + '">এডিট</button>';
+          html += '      <button type="button" class="text-link-btn text-link-del" data-action="delete-note" data-note-id="' + escapeHtml(n.id) + '">মুছুন</button>';
+          html += '    </div>';
+          html += '  </div>';
+          html += '</div>';
+        }
+        listEl.innerHTML = html;
+      }
+
+      // =====================================================================
+      // 7. TAB & THEME SWITCHING
+      // =====================================================================
+      function switchTab(tabName) {
+        activeTab = tabName;
+        var tabs = ['daily', 'teachers', 'routine'];
+        for (var i = 0; i < tabs.length; i++) {
+          var sec = document.getElementById('tab-' + tabs[i]);
+          if (sec) {
+            if (tabs[i] === tabName) sec.classList.remove('hidden');
+            else sec.classList.add('hidden');
+          }
+        }
+
+        var tabBtns = document.querySelectorAll('[data-action="switch-tab"]');
+        for (var j = 0; j < tabBtns.length; j++) {
+          if (tabBtns[j].getAttribute('data-tab') === tabName) {
+            tabBtns[j].classList.add('active');
+          } else {
+            tabBtns[j].classList.remove('active');
+          }
+        }
+      }
+
+      function applyTheme(theme) {
+        var resolved = theme === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', resolved);
+        document.getElementById('themeToggleBtn').textContent = resolved === 'dark' ? '☀️' : '🌙';
+      }
+
+      function initTheme() {
+        var saved = safeStorage.getItem(THEME_KEY);
+        applyTheme(saved === 'light' ? 'light' : 'dark');
+      }
+
+      // =====================================================================
+      // 8. EVENT DELEGATION & LISTENERS
+      // =====================================================================
+      document.addEventListener('click', function (e) {
+        var target = e.target.closest('[data-action]');
+        if (target) {
+          var action = target.getAttribute('data-action');
+
+          if (action === 'switch-tab') {
+            switchTab(target.getAttribute('data-tab'));
+            return;
+          }
+          if (action === 'select-day') {
+            selectedDay = target.getAttribute('data-day');
+            renderDayPills();
+            renderDailyClasses();
+            return;
+          }
+          if (action === 'quick-lookup') {
+            openQuickLookupModal(target.getAttribute('data-id'));
+            return;
+          }
+          if (action === 'open-teacher') {
+            openTeacherDetailModal(target.getAttribute('data-id'));
+            return;
+          }
+          if (action === 'add-topic') {
+            openTopicModal({
+              teacherId: target.getAttribute('data-id'),
+              dayId: selectedDay,
+              period: parseInt(target.getAttribute('data-period') || '0', 10)
+            });
+            return;
+          }
+          if (action === 'toggle-prep') {
+            var noteId = target.getAttribute('data-note-id');
+            appState.preparedMap[noteId] = !appState.preparedMap[noteId];
+            saveState();
+            renderAll();
+            showToast(appState.preparedMap[noteId] ? '✅ পড়া সম্পন্ন হিসেবে মার্ক হয়েছে!' : 'মার্ক সরানো হয়েছে');
+            return;
+          }
+          if (action === 'edit-note') {
+            var editId = target.getAttribute('data-note-id');
+            for (var i = 0; i < appState.notes.length; i++) {
+              if (appState.notes[i].id === editId) {
+                openTopicModal({
+                  teacherId: appState.notes[i].teacherId,
+                  dayId: appState.notes[i].taughtDay || selectedDay,
+                  existingNote: appState.notes[i]
+                });
+                break;
+              }
+            }
+            return;
+          }
+          if (action === 'delete-note') {
+            pendingDeleteNoteId = target.getAttribute('data-note-id');
+            showModal('confirmDeleteModal');
+            return;
+          }
+          if (action === 'close-modal') {
+            hideModal(target.getAttribute('data-modal'));
+            return;
+          }
+        }
+
+        // Close modal when clicking directly on backdrop
+        if (e.target.classList && e.target.classList.contains('modal-backdrop')) {
+          var modalId = e.target.getAttribute('data-modal');
+          if (modalId) hideModal(modalId);
+        }
+      });
+
+      // Header & Utility Buttons
+      document.getElementById('dismissBannerBtn').addEventListener('click', function () {
+        document.getElementById('storageBanner').classList.add('hidden');
+      });
+
+      document.getElementById('themeToggleBtn').addEventListener('click', function () {
+        var current = document.documentElement.getAttribute('data-theme');
+        var next = current === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        safeStorage.setItem(THEME_KEY, next);
+      });
+
+      document.getElementById('tomorrowPrepBtn').addEventListener('click', function () {
+        selectedDay = getTomorrowDay();
+        renderDayPills();
+        renderDailyClasses();
+        showToast('আগামীকালের (' + getDayBn(selectedDay) + ') প্রস্তুতি দেখানো হচ্ছে');
+      });
+
+      document.getElementById('openBackupBtn').addEventListener('click', function () {
+        showModal('backupModal');
+      });
+
+      // Quick Lookup Modal Buttons
+      document.getElementById('qlAddExtraBtn').addEventListener('click', function () {
+        var tid = activeQuickLookupId;
+        hideModal('quickLookupModal');
+        if (tid) {
+          openTopicModal({ teacherId: tid, dayId: getDefaultDay(), isExtraDefault: true });
+        }
+      });
+
+      document.getElementById('qlOpenHistoryBtn').addEventListener('click', function () {
+        var tid = activeQuickLookupId;
+        hideModal('quickLookupModal');
+        if (tid) openTeacherDetailModal(tid);
+      });
+
+      // Topic Form Submit
+      document.getElementById('topicForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var teacherId = document.getElementById('topicTeacherId').value;
+        var noteId = document.getElementById('topicNoteId').value;
+        var title = document.getElementById('topicTitleInput').value.trim();
+        var details = document.getElementById('topicDetailsInput').value.trim();
+        var questions = document.getElementById('topicQuestionsInput').value.trim();
+        var classType = document.getElementById('topicClassTypeSelect').value;
+        var dateStr = document.getElementById('topicDateInput').value || getTodayIsoDate();
+
+        if (!title) return;
+
+        var isExtra = classType === 'Extra';
+        var taughtDay = isExtra ? getDefaultDay() : classType;
+
+        if (noteId) {
+          for (var i = 0; i < appState.notes.length; i++) {
+            if (appState.notes[i].id === noteId) {
+              appState.notes[i].title = title;
+              appState.notes[i].details = details;
+              appState.notes[i].questions = questions;
+              appState.notes[i].isExtra = isExtra;
+              appState.notes[i].taughtDay = taughtDay;
+              appState.notes[i].dateStr = dateStr;
+              break;
+            }
+          }
+          showToast('টপিক আপডেট করা হয়েছে!');
+        } else {
+          appState.notes.push({
+            id: 'note_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
+            teacherId: teacherId,
+            title: title,
+            details: details,
+            questions: questions,
+            isExtra: isExtra,
+            taughtDay: taughtDay,
+            dateStr: dateStr,
+            createdAt: Date.now()
+          });
+          showToast('নতুন টপিক সংরক্ষিত হয়েছে!');
+        }
+
+        saveState();
+        hideModal('topicModal');
+        renderAll();
+      });
+
+      // Teacher Detail Modal Save & Add
+      document.getElementById('saveTeacherMetaBtn').addEventListener('click', function () {
+        if (!activeTeacherDetailId) return;
+        var nameVal = document.getElementById('customNameInput').value.trim();
+        var courseVal = document.getElementById('customCourseInput').value.trim();
+
+        if (nameVal) appState.customNames[activeTeacherDetailId] = nameVal;
+        else delete appState.customNames[activeTeacherDetailId];
+
+        if (courseVal) appState.courseNames[activeTeacherDetailId] = courseVal;
+        else delete appState.courseNames[activeTeacherDetailId];
+
+        saveState();
+        renderAll();
+        openTeacherDetailModal(activeTeacherDetailId);
+        showToast('নাম ও কোর্স সেভ হয়েছে!');
+      });
+
+      document.getElementById('tdAddNoteBtn').addEventListener('click', function () {
+        if (!activeTeacherDetailId) return;
+        openTopicModal({ teacherId: activeTeacherDetailId, dayId: selectedDay });
+      });
+
+      // Delete Confirmation
+      document.getElementById('confirmDeleteBtn').addEventListener('click', function () {
+        if (pendingDeleteNoteId) {
+          appState.notes = appState.notes.filter(function (n) { return n.id !== pendingDeleteNoteId; });
+          delete appState.preparedMap[pendingDeleteNoteId];
+          saveState();
+          renderAll();
+          showToast('নোটটি মুছে ফেলা হয়েছে');
+        }
+        hideModal('confirmDeleteModal');
+      });
+
+      // Backup & Restore Actions
+      document.getElementById('exportJsonBtn').addEventListener('click', function () {
+        try {
+          var jsonStr = JSON.stringify(appState, null, 2);
+          var blob = new Blob([jsonStr], { type: 'application/json' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'polsci-h2-prep-backup-' + getTodayIsoDate() + '.json';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('ব্যাকআপ ফাইল ডাউনলোড হয়েছে!');
+        } catch (e) {
+          showToast('ডাউনলোড সম্ভব হয়নি, কপি অপশন ব্যবহার করুন');
+        }
+      });
+
+      document.getElementById('copyJsonBtn').addEventListener('click', function () {
+        var jsonStr = JSON.stringify(appState, null, 2);
+        var temp = document.createElement('textarea');
+        temp.value = jsonStr;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          showToast('ব্যাকআপ JSON কপি করা হয়েছে!');
+        } catch (e) {
+          showToast('কপি করা যায়নি');
+        }
+        document.body.removeChild(temp);
+      });
+
+      function restoreFromJsonString(str) {
+        try {
+          var parsed = JSON.parse(str);
+          if (parsed && Array.isArray(parsed.notes)) {
+            appState.notes = parsed.notes;
+            appState.preparedMap = parsed.preparedMap && typeof parsed.preparedMap === 'object' ? parsed.preparedMap : {};
+            appState.courseNames = parsed.courseNames && typeof parsed.courseNames === 'object' ? parsed.courseNames : {};
+            appState.customNames = parsed.customNames && typeof parsed.customNames === 'object' ? parsed.customNames : {};
+            saveState();
+            renderAll();
+            hideModal('backupModal');
+            showToast('ব্যাকআপ সফলভাবে রিস্টোর হয়েছে!');
+          } else {
+            showToast('সঠিক ব্যাকআপ JSON নয়!');
+          }
+        } catch (e) {
+          showToast('JSON ফরম্যাট সঠিক নয়!');
+        }
+      }
+
+      document.getElementById('importTextBtn').addEventListener('click', function () {
+        var val = document.getElementById('importJsonTextarea').value.trim();
+        if (!val) {
+          showToast('আগে JSON টেক্সট পেস্ট করুন');
+          return;
+        }
+        restoreFromJsonString(val);
+      });
+
+      document.getElementById('triggerImportFileBtn').addEventListener('click', function () {
+        document.getElementById('importJsonFileInput').click();
+      });
+
+      document.getElementById('importJsonFileInput').addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          restoreFromJsonString(ev.target.result);
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // =====================================================================
+      // 9. BOOTSTRAP
+      // =====================================================================
+      if (!storageAvailable) {
+        document.getElementById('storageBanner').classList.remove('hidden');
+      }
+      initTheme();
+      loadState();
+      switchTab('daily');
+      renderAll();
+    })();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
