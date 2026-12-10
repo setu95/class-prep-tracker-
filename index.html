@@ -10,11 +10,8 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>Class Prep Tracker — Political Science (Honours 2nd Year)</title>
+  <title>Class Prep Tracker — Political Science (H-2)</title>
   <style>
-    /* =====================================================================
-       1. DESIGN TOKENS & THEME VARIABLES (Dark Mode Default)
-       ===================================================================== */
     :root,
     [data-theme="dark"] {
       --bg-page: #020617;
@@ -76,9 +73,6 @@
       --overlay: rgba(15, 23, 42, 0.55);
     }
 
-    /* =====================================================================
-       2. RESET & BASE STYLES
-       ===================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -123,9 +117,7 @@
       display: none !important;
     }
 
-    /* =====================================================================
-       3. STORAGE WARNING BANNER (Android content:// fallback notice)
-       ===================================================================== */
+    /* Storage Banner */
     .storage-banner {
       background: var(--warn-bg);
       border-bottom: 1px solid var(--warn-border);
@@ -153,9 +145,7 @@
       flex-shrink: 0;
     }
 
-    /* =====================================================================
-       4. HEADER & DESKTOP TABS
-       ===================================================================== */
+    /* Header */
     .app-header {
       position: sticky;
       top: 0;
@@ -170,8 +160,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 12px 0;
+      gap: 8px;
+      padding: 11px 0;
     }
 
     .brand {
@@ -181,19 +171,16 @@
       min-width: 0;
     }
 
-    .brand-badge {
-      width: 38px;
-      height: 38px;
+    .brand-logo {
+      width: 40px;
+      height: 40px;
       border-radius: 12px;
-      background: var(--primary);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 14px;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);
+      box-shadow: 0 3px 10px rgba(79, 70, 229, 0.35);
+      overflow: hidden;
     }
 
     .brand-text {
@@ -201,7 +188,7 @@
     }
 
     .brand-title {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
@@ -219,21 +206,41 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
+    .lang-btn {
+      height: 38px;
+      padding: 0 10px;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary);
+      color: var(--primary-text);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.1s ease;
+    }
+
+    .lang-btn:active {
+      transform: scale(0.95);
+    }
+
     .icon-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       background: var(--bg-surface-2);
       border: 1px solid var(--border);
       color: var(--text-main);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      font-size: 17px;
       transition: background-color 0.15s ease, transform 0.1s ease;
     }
 
@@ -264,9 +271,7 @@
       color: #ffffff;
     }
 
-    /* =====================================================================
-       5. MAIN CONTENT CARDS & SECTIONS
-       ===================================================================== */
+    /* Main Content */
     .main-wrap {
       padding-top: 14px;
     }
@@ -307,7 +312,7 @@
       color: var(--text-muted);
     }
 
-    /* Quick Lookup Horizontal Strip */
+    /* Quick Lookup Strip */
     .quick-strip {
       display: flex;
       align-items: center;
@@ -403,7 +408,7 @@
 
     .day-en {
       font-size: 10px;
-      opacity: 0.78;
+      opacity: 0.82;
       margin-top: 2px;
     }
 
@@ -451,9 +456,7 @@
       transition: width 0.25s ease;
     }
 
-    /* =====================================================================
-       6. CLASS CARDS
-       ===================================================================== */
+    /* Class Cards */
     .class-card {
       background: var(--bg-surface);
       border: 1px solid var(--border);
@@ -496,16 +499,6 @@
       font-size: 12px;
       font-weight: 600;
       color: var(--text-soft);
-    }
-
-    .tutorial-badge {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--warn-bg);
-      color: var(--warn-text);
-      border: 1px solid var(--warn-border);
     }
 
     .teacher-title {
@@ -622,11 +615,18 @@
       font-style: italic;
     }
 
-    .prep-toggle-btn {
+    .prep-actions-row {
       margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .prep-toggle-btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       padding: 7px 12px;
       border-radius: 10px;
       font-size: 12px;
@@ -640,6 +640,19 @@
       background: var(--success);
       border-color: var(--success);
       color: #ffffff;
+    }
+
+    .prep-edit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary);
+      color: var(--primary-text);
     }
 
     /* Card Footer */
@@ -699,6 +712,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 5px;
       padding: 9px 14px;
       border-radius: 12px;
       background: var(--danger);
@@ -711,9 +725,7 @@
       width: 100%;
     }
 
-    /* =====================================================================
-       7. TEACHERS GRID & FULL ROUTINE TABLE
-       ===================================================================== */
+    /* Teachers Grid */
     .teachers-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -770,10 +782,10 @@
       text-overflow: ellipsis;
     }
 
-    /* Routine Table */
+    /* Routine Table (Up to 1:05 PM) */
     .routine-head-center {
       text-align: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .routine-head-center h2 {
@@ -787,6 +799,18 @@
       margin-top: 2px;
     }
 
+    .routine-time-badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
     .table-scroll {
       overflow-x: auto;
       border-radius: 12px;
@@ -795,15 +819,15 @@
 
     table.routine-table {
       width: 100%;
-      min-width: 760px;
+      min-width: 540px;
       border-collapse: collapse;
-      font-size: 11.5px;
+      font-size: 12px;
       text-align: center;
     }
 
     table.routine-table th,
     table.routine-table td {
-      padding: 8px 6px;
+      padding: 9px 8px;
       border: 1px solid var(--border);
     }
 
@@ -819,15 +843,6 @@
       text-align: left;
       padding-left: 10px;
       white-space: nowrap;
-    }
-
-    table.routine-table .leisure-col {
-      background: var(--warn-bg);
-      color: var(--warn-text);
-      font-weight: 800;
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      letter-spacing: 3px;
     }
 
     table.dir-table {
@@ -848,9 +863,7 @@
       font-weight: 700;
     }
 
-    /* =====================================================================
-       8. MOBILE BOTTOM NAVIGATION
-       ===================================================================== */
+    /* Mobile Bottom Navigation */
     .mobile-nav {
       position: fixed;
       bottom: 0;
@@ -895,9 +908,7 @@
       line-height: 1;
     }
 
-    /* =====================================================================
-       9. MODALS & FORMS
-       ===================================================================== */
+    /* Modals & Forms */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1016,7 +1027,6 @@
       padding-top: 4px;
     }
 
-    /* History item inside Teacher Modal */
     .history-item {
       padding: 12px;
       border-radius: 14px;
@@ -1065,18 +1075,20 @@
     .text-link-btn {
       font-size: 12px;
       font-weight: 700;
-      padding: 2px 6px;
+      padding: 4px 8px;
+      border-radius: 8px;
     }
 
     .text-link-edit {
       color: var(--primary-text);
+      background: var(--primary-soft);
+      margin-right: 6px;
     }
 
     .text-link-del {
       color: var(--danger-text);
     }
 
-    /* Toast Notification */
     .toast {
       position: fixed;
       bottom: 84px;
@@ -1094,9 +1106,6 @@
       text-align: center;
     }
 
-    /* =====================================================================
-       10. RESPONSIVE BREAKPOINTS
-       ===================================================================== */
     @media (min-width: 640px) {
       body {
         padding-bottom: 32px;
@@ -1125,63 +1134,71 @@
 </head>
 <body>
 
-  <!-- ==================== STORAGE WARNING BANNER ==================== -->
+  <!-- Storage Warning Banner -->
   <div id="storageBanner" class="storage-banner hidden">
     <div class="storage-banner-inner">
-      <span>⚠️ ফাইল ম্যানেজার (content://) থেকে ওপেন করায় ব্রাউজার স্থায়ী সেভ ব্লক করেছে। এখন সব ফিচার কাজ করবে, তবে স্থায়ী সেভের জন্য GitHub Pages/Netlify বা APK হিসেবে ব্যবহার করুন।</span>
+      <span id="storageBannerText">⚠️ ফাইল ম্যানেজার (content://) থেকে ওপেন করায় ব্রাউজার স্থায়ী সেভ ব্লক করেছে। স্থায়ী সেভের জন্য ওয়েব লিংক বা APK ব্যবহার করুন।</span>
       <button type="button" id="dismissBannerBtn" class="storage-banner-close" aria-label="Close">✕</button>
     </div>
   </div>
 
-  <!-- ==================== TOP HEADER ==================== -->
+  <!-- Top Header -->
   <header class="app-header">
     <div class="container">
       <div class="header-row">
         <div class="brand">
-          <div class="brand-badge">PS</div>
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="64" height="64" rx="16" fill="#4F46E5"/>
+              <path d="M22 18L32 21L42 18V27L32 30L22 27V18Z" stroke="#E0E7FF" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M32 21V30" stroke="#E0E7FF" stroke-width="2.4"/>
+              <text x="32" y="50" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="21" letter-spacing="0.5">PS</text>
+              <circle cx="51" cy="13" r="6.5" fill="#10B981" stroke="#0F172A" stroke-width="2"/>
+              <path d="M48 13.2L50.1 15.3L54.2 11.2" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
           <div class="brand-text">
             <h1 class="brand-title">Class Prep Tracker</h1>
-            <p class="brand-sub">Political Science (H-2) • Dinajpur Govt. College</p>
+            <p id="brandSubText" class="brand-sub">রাষ্ট্রবিজ্ঞান (অনার্স ২য় বর্ষ) • দিনাজপুর সরকারি কলেজ</p>
           </div>
         </div>
         <div class="header-actions">
-          <button type="button" id="openBackupBtn" class="icon-btn" title="Backup & Restore" aria-label="Backup and Restore">💾</button>
-          <button type="button" id="themeToggleBtn" class="icon-btn" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">☀️</button>
+          <button type="button" id="langToggleBtn" class="lang-btn" title="Switch Language (বাংলা / English)">EN</button>
+          <button type="button" id="openBackupBtn" class="icon-btn" title="Backup & Restore" aria-label="Backup">💾</button>
+          <button type="button" id="themeToggleBtn" class="icon-btn" title="Toggle Theme" aria-label="Theme">☀️</button>
         </div>
       </div>
 
-      <!-- Desktop Top Tabs -->
+      <!-- Desktop Tabs -->
       <div class="desktop-tabs" id="desktopTabs">
-        <button type="button" class="desktop-tab-btn active" data-action="switch-tab" data-tab="daily">📅 বার অনুযায়ী (Daily Prep)</button>
-        <button type="button" class="desktop-tab-btn" data-action="switch-tab" data-tab="teachers">👨‍🏫 শিক্ষক ও হিস্ট্রি</button>
-        <button type="button" class="desktop-tab-btn" data-action="switch-tab" data-tab="routine">📋 পূর্ণাঙ্গ রুটিন</button>
+        <button type="button" id="deskTabDaily" class="desktop-tab-btn active" data-action="switch-tab" data-tab="daily">📅 বার অনুযায়ী (Daily)</button>
+        <button type="button" id="deskTabTeachers" class="desktop-tab-btn" data-action="switch-tab" data-tab="teachers">👨‍🏫 শিক্ষক ও হিস্ট্রি</button>
+        <button type="button" id="deskTabRoutine" class="desktop-tab-btn" data-action="switch-tab" data-tab="routine">📋 রুটিন (১:০৫ পর্যন্ত)</button>
       </div>
     </div>
   </header>
 
-  <!-- ==================== MAIN CONTENT ==================== -->
+  <!-- Main Content -->
   <main class="container main-wrap">
 
-    <!-- ========== TAB 1: DAILY PREP ========== -->
+    <!-- TAB 1: DAILY PREP -->
     <section id="tab-daily" class="section-stack">
-      <!-- 1-Tap Quick Lookup Bar -->
       <div class="panel">
         <div class="panel-header-row">
-          <div class="panel-kicker"><span>⚡</span><span>হঠাৎ ক্লাস / কুইক লুকআপ</span></div>
-          <span class="panel-hint">১ ট্যাপেই আগের পড়া দেখুন</span>
+          <div class="panel-kicker"><span>⚡</span><span id="qlTitleText">হঠাৎ ক্লাস / কুইক লুকআপ</span></div>
+          <span id="qlHintText" class="panel-hint">১ ট্যাপেই আগের পড়া দেখুন</span>
         </div>
         <div id="quickLookupStrip" class="quick-strip"></div>
       </div>
 
-      <!-- Day Selector & Progress -->
       <div class="panel">
         <div class="panel-header-row">
-          <span class="panel-hint" style="font-weight:700;text-transform:uppercase;">বার নির্বাচন করুন</span>
+          <span id="selectDayLabel" class="panel-hint" style="font-weight:700;text-transform:uppercase;">বার নির্বাচন করুন</span>
           <button type="button" id="tomorrowPrepBtn" class="tomorrow-btn">⏭️ আগামীকালের প্রস্তুতি</button>
         </div>
         <div id="dayPillsContainer" class="day-grid"></div>
         <div class="progress-meta">
-          <span id="progressLabel" class="progress-label">আজকের প্রস্তুতি অগ্রগতি</span>
+          <span id="progressLabel" class="progress-label">প্রস্তুতি অগ্রগতি</span>
           <span id="progressCount" class="progress-count">0 / 0</span>
         </div>
         <div class="progress-track">
@@ -1189,60 +1206,46 @@
         </div>
       </div>
 
-      <!-- Daily Class Cards -->
       <div id="dailyClassesContainer" class="section-stack"></div>
     </section>
 
-    <!-- ========== TAB 2: TEACHERS & HISTORY ========== -->
+    <!-- TAB 2: TEACHERS & HISTORY -->
     <section id="tab-teachers" class="section-stack hidden">
       <div class="panel">
-        <h2 style="font-size:16px;font-weight:700;">শিক্ষক ও বিষয়সমূহ</h2>
-        <p style="font-size:12px;color:var(--text-muted);margin-top:3px;">
-          যেকোনো শিক্ষক বা বিষয়ে ট্যাপ করে সব পুরনো নোট, হিস্ট্রি এবং ডিসপ্লে/কোর্সের নাম এডিট করুন।
+        <h2 id="teachersPageTitle" style="font-size:16px;font-weight:700;">শিক্ষক ও বিষয়সমূহ</h2>
+        <p id="teachersPageSub" style="font-size:12px;color:var(--text-muted);margin-top:3px;">
+          যেকোনো শিক্ষক বা বিষয়ে ট্যাপ করে সব পুরনো নোট, হিস্ট্রি এবং নাম/কোর্স এডিট করুন।
         </p>
       </div>
       <div id="teachersGridContainer" class="teachers-grid"></div>
     </section>
 
-    <!-- ========== TAB 3: FULL ROUTINE ========== -->
+    <!-- TAB 3: FULL ROUTINE (UP TO 1:05 PM) -->
     <section id="tab-routine" class="section-stack hidden">
       <div class="panel">
         <div class="routine-head-center">
           <h2>DEPARTMENT OF POLITICAL SCIENCE</h2>
           <p style="font-weight:600;color:var(--text-soft);">Dinajpur Government College</p>
-          <p>Class Routine (Honours 2nd Year) • Session: 2024-25 • Effective from 08/12/2026</p>
+          <p>Class Routine (Honours 2nd Year) • Session: 2024-25</p>
+          <span id="routineTimeBadge" class="routine-time-badge">⏰ সকাল ৯:০০ – দুপুর ১:০৫ পর্যন্ত (১ম – ৫ম পিরিয়ড)</span>
         </div>
         <div class="table-scroll">
           <table class="routine-table">
-            <thead>
-              <tr>
-                <th>Day</th>
-                <th>1st<br/><span style="font-weight:400;font-size:10px;">9:00-9:45</span></th>
-                <th>2nd<br/><span style="font-weight:400;font-size:10px;">9:50-10:35</span></th>
-                <th>3rd<br/><span style="font-weight:400;font-size:10px;">10:40-11:25</span></th>
-                <th>4th<br/><span style="font-weight:400;font-size:10px;">11:30-12:15</span></th>
-                <th>5th<br/><span style="font-weight:400;font-size:10px;">12:20-01:05</span></th>
-                <th>Break</th>
-                <th>6th<br/><span style="font-weight:400;font-size:10px;">01:40-02:30</span></th>
-                <th>7th<br/><span style="font-weight:400;font-size:10px;">02:30-03:20</span></th>
-                <th>8th<br/><span style="font-weight:400;font-size:10px;">03:20-04:10</span><br/><span style="font-size:9px;color:var(--primary-text);">Tutorial</span></th>
-                <th>9th<br/><span style="font-weight:400;font-size:10px;">04:10-05:00</span><br/><span style="font-size:9px;color:var(--primary-text);">Tutorial</span></th>
-              </tr>
-            </thead>
+            <thead id="fullRoutineTableHead"></thead>
             <tbody id="fullRoutineTableBody"></tbody>
           </table>
         </div>
       </div>
 
       <div class="panel">
-        <h3 style="font-size:14px;font-weight:700;margin-bottom:10px;">Teacher's Name &amp; Designation</h3>
+        <h3 id="dirTableTitle" style="font-size:14px;font-weight:700;margin-bottom:10px;">শিক্ষকদের তালিকা ও পদবি (Teachers Directory)</h3>
         <div class="table-scroll">
           <table class="dir-table">
             <thead>
               <tr>
                 <th style="width:44px;text-align:center;">SL</th>
-                <th style="width:60px;text-align:center;">Abbr</th>
-                <th>Full Name</th>
+                <th style="width:60px;text-align:center;">Code</th>
+                <th>Name</th>
                 <th>Designation</th>
               </tr>
             </thead>
@@ -1254,25 +1257,25 @@
 
   </main>
 
-  <!-- ==================== MOBILE BOTTOM NAV ==================== -->
+  <!-- Mobile Bottom Nav -->
   <nav class="mobile-nav" id="mobileNav">
     <div class="mobile-nav-grid">
       <button type="button" class="mobile-tab-btn active" data-action="switch-tab" data-tab="daily">
         <span class="mobile-tab-icon">📅</span>
-        <span>বার অনুযায়ী</span>
+        <span id="mobTabDaily">বার অনুযায়ী</span>
       </button>
       <button type="button" class="mobile-tab-btn" data-action="switch-tab" data-tab="teachers">
         <span class="mobile-tab-icon">👨‍🏫</span>
-        <span>শিক্ষক ও হিস্ট্রি</span>
+        <span id="mobTabTeachers">শিক্ষক ও হিস্ট্রি</span>
       </button>
       <button type="button" class="mobile-tab-btn" data-action="switch-tab" data-tab="routine">
         <span class="mobile-tab-icon">📋</span>
-        <span>রুটিন</span>
+        <span id="mobTabRoutine">রুটিন</span>
       </button>
     </div>
   </nav>
 
-  <!-- ==================== MODAL: QUICK LOOKUP ==================== -->
+  <!-- Modal: Quick Lookup -->
   <div id="quickLookupModal" class="modal-backdrop hidden" data-modal="quickLookupModal">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -1290,7 +1293,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: ADD / EDIT TOPIC ==================== -->
+  <!-- Modal: Add / Edit Topic -->
   <div id="topicModal" class="modal-backdrop hidden" data-modal="topicModal">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -1305,52 +1308,48 @@
         <input type="hidden" id="topicNoteId" />
 
         <div class="callout-info">
-          <div id="nextClassCalloutText" style="font-weight:700;">পরবর্তী ক্লাস হিসাব করা হচ্ছে...</div>
-          <div style="font-size:11px;opacity:0.85;margin-top:2px;">এই টপিকটি ওই ক্লাসের আগে "আগের ক্লাসের পড়া" হিসেবে অটোমেটিক দেখাবে।</div>
+          <div id="nextClassCalloutText" style="font-weight:700;"></div>
+          <div id="nextClassCalloutSub" style="font-size:11px;opacity:0.85;margin-top:2px;"></div>
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="topicTitleInput">টপিকের নাম / অধ্যায় *</label>
-          <input type="text" id="topicTitleInput" class="form-input" required placeholder="যেমন: প্লেটোর আদর্শ রাষ্ট্র বা অধ্যায় ৩" />
+          <label id="lblTopicTitle" class="form-label" for="topicTitleInput">টপিকের নাম / অধ্যায় *</label>
+          <input type="text" id="topicTitleInput" class="form-input" required />
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="topicDetailsInput">পৃষ্ঠা নম্বর / রেফারেন্স (ঐচ্ছিক)</label>
-          <textarea id="topicDetailsInput" class="form-textarea" rows="2" placeholder="যেমন: পৃষ্ঠা ৪৫-৫২, হ্যান্ডনোট থেকে পড়িয়েছেন..."></textarea>
+          <label id="lblTopicDetails" class="form-label" for="topicDetailsInput">পৃষ্ঠা নম্বর / রেফারেন্স (ঐচ্ছিক)</label>
+          <textarea id="topicDetailsInput" class="form-textarea" rows="2"></textarea>
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="topicQuestionsInput">সম্ভাব্য প্রশ্ন / নোট (ঐচ্ছিক)</label>
-          <textarea id="topicQuestionsInput" class="form-textarea" rows="2" placeholder="যেমন: ১. ন্যায়বিচার কী? ২. শিক্ষা ব্যবস্থার ধাপ..."></textarea>
+          <label id="lblTopicQuestions" class="form-label" for="topicQuestionsInput">সম্ভাব্য প্রশ্ন / নোট (ঐচ্ছিক)</label>
+          <textarea id="topicQuestionsInput" class="form-textarea" rows="2"></textarea>
         </div>
 
         <div class="form-row-2">
           <div class="form-group">
-            <label class="form-label" for="topicClassTypeSelect">ক্লাসের ধরন / বার</label>
-            <select id="topicClassTypeSelect" class="form-select">
-              <option value="Sunday">রবিবার (রেগুলার)</option>
-              <option value="Monday">সোমবার (রেগুলার)</option>
-              <option value="Tuesday">মঙ্গলবার (রেগুলার)</option>
-              <option value="Wednesday">বুধবার (রেগুলার)</option>
-              <option value="Thursday">বৃহস্পতিবার (রেগুলার)</option>
-              <option value="Extra">⚡ এক্সট্রা / রিশিডিউল ক্লাস</option>
-            </select>
+            <label id="lblTopicClassType" class="form-label" for="topicClassTypeSelect">ক্লাসের ধরন / বার</label>
+            <select id="topicClassTypeSelect" class="form-select"></select>
           </div>
           <div class="form-group">
-            <label class="form-label" for="topicDateInput">তারিখ</label>
+            <label id="lblTopicDate" class="form-label" for="topicDateInput">তারিখ</label>
             <input type="date" id="topicDateInput" class="form-input" />
           </div>
         </div>
 
-        <div class="modal-actions">
-          <button type="button" class="btn-secondary" data-action="close-modal" data-modal="topicModal">বাতিল</button>
-          <button type="submit" class="btn-primary">সংরক্ষণ করুন</button>
+        <div class="modal-actions" style="justify-content:space-between;">
+          <button type="button" id="btnTopicDeleteInModal" class="btn-danger hidden">🗑️ মুছুন</button>
+          <div style="display:flex;gap:8px;margin-left:auto;">
+            <button type="button" id="btnTopicCancel" class="btn-secondary" data-action="close-modal" data-modal="topicModal">বাতিল</button>
+            <button type="submit" id="btnTopicSave" class="btn-primary">সংরক্ষণ করুন</button>
+          </div>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ==================== MODAL: TEACHER DETAIL & HISTORY ==================== -->
+  <!-- Modal: Teacher Detail & History -->
   <div id="teacherDetailModal" class="modal-backdrop hidden" data-modal="teacherDetailModal">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -1363,18 +1362,18 @@
       <div class="modal-body">
         <div class="panel" style="padding:12px;background:var(--bg-surface-2);">
           <div class="form-group" style="margin-bottom:10px;">
-            <label class="form-label" for="customNameInput">ডিসপ্লে নাম (যেমন: Murtaza Sir, Nishi Ma'am)</label>
+            <label id="lblCustomName" class="form-label" for="customNameInput">ডিসপ্লে নাম</label>
             <input type="text" id="customNameInput" class="form-input" style="background:var(--bg-surface);" />
           </div>
           <div class="form-group" style="margin-bottom:10px;">
-            <label class="form-label" for="customCourseInput">কোর্সের নাম (ঐচ্ছিক, যেমন: Political Theory)</label>
-            <input type="text" id="customCourseInput" class="form-input" style="background:var(--bg-surface);" placeholder="কোর্সের নাম লিখুন..." />
+            <label id="lblCustomCourse" class="form-label" for="customCourseInput">কোর্সের নাম (ঐচ্ছিক)</label>
+            <input type="text" id="customCourseInput" class="form-input" style="background:var(--bg-surface);" />
           </div>
           <button type="button" id="saveTeacherMetaBtn" class="btn-primary btn-full">নাম ও কোর্স সেভ করুন</button>
         </div>
 
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-          <h4 style="font-size:14px;font-weight:700;">সংরক্ষিত টপিক হিস্ট্রি</h4>
+          <h4 id="tdHistoryHeading" style="font-size:14px;font-weight:700;">সংরক্ষিত টপিক হিস্ট্রি</h4>
           <button type="button" id="tdAddNoteBtn" class="tomorrow-btn">+ নতুন টপিক</button>
         </div>
 
@@ -1383,13 +1382,13 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: BACKUP & RESTORE ==================== -->
+  <!-- Modal: Backup & Restore -->
   <div id="backupModal" class="modal-backdrop hidden" data-modal="backupModal">
     <div class="modal-sheet">
       <div class="modal-header">
         <div>
-          <h3 class="modal-title">ব্যাকআপ ও রিস্টোর (JSON)</h3>
-          <p class="modal-sub">সব নোট ও সেটিংস সংরক্ষণ বা রিস্টোর করুন</p>
+          <h3 id="bkTitle" class="modal-title">ব্যাকআপ ও রিস্টোর (JSON)</h3>
+          <p id="bkSub" class="modal-sub">সব নোট ও সেটিংস সংরক্ষণ বা রিস্টোর করুন</p>
         </div>
         <button type="button" class="modal-close" data-action="close-modal" data-modal="backupModal">✕</button>
       </div>
@@ -1398,7 +1397,7 @@
         <button type="button" id="copyJsonBtn" class="btn-secondary btn-full">📋 JSON টেক্সট কপি করুন</button>
 
         <div style="border-top:1px solid var(--border);padding-top:12px;">
-          <label class="form-label" for="importJsonTextarea">JSON পেস্ট করে রিস্টোর করুন</label>
+          <label id="bkPasteLabel" class="form-label" for="importJsonTextarea">JSON পেস্ট করে রিস্টোর করুন</label>
           <textarea id="importJsonTextarea" class="form-textarea" rows="3" placeholder='{"notes": [...]}' style="margin-top:6px;margin-bottom:8px;font-size:12px;"></textarea>
           <div class="form-row-2">
             <button type="button" id="importTextBtn" class="btn-primary">টেক্সট থেকে রিস্টোর</button>
@@ -1410,33 +1409,32 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: DELETE CONFIRMATION ==================== -->
+  <!-- Modal: Delete Confirmation -->
   <div id="confirmDeleteModal" class="modal-backdrop hidden" data-modal="confirmDeleteModal">
     <div class="modal-sheet" style="max-width:380px;">
       <div class="modal-header">
-        <h3 class="modal-title" style="color:var(--danger-text);">নোটটি মুছে ফেলবেন?</h3>
+        <h3 id="delModalTitle" class="modal-title" style="color:var(--danger-text);">নোটটি মুছে ফেলবেন?</h3>
         <button type="button" class="modal-close" data-action="close-modal" data-modal="confirmDeleteModal">✕</button>
       </div>
       <div class="modal-body">
-        <p style="font-size:13px;color:var(--text-muted);">এই টপিকটি মুছে ফেললে আর ফিরিয়ে আনা যাবে না।</p>
+        <p id="delModalBody" style="font-size:13px;color:var(--text-muted);">এই টপিকটি মুছে ফেললে আর ফিরিয়ে আনা যাবে না।</p>
         <div class="modal-actions">
-          <button type="button" class="btn-secondary" data-action="close-modal" data-modal="confirmDeleteModal">না, থাক</button>
+          <button type="button" id="delCancelBtn" class="btn-secondary" data-action="close-modal" data-modal="confirmDeleteModal">না, থাক</button>
           <button type="button" id="confirmDeleteBtn" class="btn-danger">হ্যাঁ, মুছে ফেলুন</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <!-- Toast -->
   <div id="toast" class="toast hidden"></div>
 
-  <!-- ==================== APPLICATION SCRIPT (100% Vanilla JS) ==================== -->
   <script>
     (function () {
       'use strict';
 
       // =====================================================================
-      // 1. SAFE STORAGE WRAPPER (Fixes Android content:// SecurityError)
+      // 1. SAFE STORAGE
       // =====================================================================
       var memoryStore = {};
       var storageAvailable = false;
@@ -1460,57 +1458,230 @@
       var safeStorage = {
         getItem: function (key) {
           if (storageAvailable) {
-            try {
-              return window.localStorage.getItem(key);
-            } catch (e) {
-              storageAvailable = false;
-            }
+            try { return window.localStorage.getItem(key); } catch (e) { storageAvailable = false; }
           }
           return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
         },
         setItem: function (key, value) {
           memoryStore[key] = String(value);
           if (storageAvailable) {
-            try {
-              window.localStorage.setItem(key, String(value));
-            } catch (e) {
-              storageAvailable = false;
-            }
+            try { window.localStorage.setItem(key, String(value)); } catch (e) { storageAvailable = false; }
           }
         },
         removeItem: function (key) {
           delete memoryStore[key];
           if (storageAvailable) {
-            try {
-              window.localStorage.removeItem(key);
-            } catch (e) {
-              storageAvailable = false;
-            }
+            try { window.localStorage.removeItem(key); } catch (e) { storageAvailable = false; }
           }
         }
       };
 
       // =====================================================================
-      // 2. STATIC DATA: DAYS, PERIODS, TEACHERS, ROUTINE
+      // 2. BILINGUAL DICTIONARY (BN & EN)
+      // =====================================================================
+      var I18N = {
+        bn: {
+          brandSub: 'রাষ্ট্রবিজ্ঞান (অনার্স ২য় বর্ষ) • দিনাজপুর সরকারি কলেজ',
+          langBtnText: 'EN',
+          storageWarn: '⚠️ ফাইল ম্যানেজার (content://) থেকে ওপেন করায় ব্রাউজার স্থায়ী সেভ ব্লক করেছে। স্থায়ী সেভের জন্য ওয়েব লিংক বা APK ব্যবহার করুন।',
+          tabDailyDesk: '📅 বার অনুযায়ী (Daily)',
+          tabTeachersDesk: '👨‍🏫 শিক্ষক ও হিস্ট্রি',
+          tabRoutineDesk: '📋 রুটিন (১:০৫ পর্যন্ত)',
+          tabDailyMob: 'বার অনুযায়ী',
+          tabTeachersMob: 'শিক্ষক ও হিস্ট্রি',
+          tabRoutineMob: 'রুটিন',
+          qlTitle: 'হঠাৎ ক্লাস / কুইক লুকআপ',
+          qlHint: '১ ট্যাপেই আগের পড়া দেখুন',
+          selectDay: 'বার নির্বাচন করুন',
+          tomorrowBtn: '⏭️ আগামীকালের প্রস্তুতি',
+          progressSuffix: '— প্রস্তুতি অগ্রগতি',
+          prevPrepHeader: '📖 আগের ক্লাসের পড়া (আজকের প্রস্তুতি)',
+          prevClassSummary: 'গত ক্লাসের সারসংক্ষেপ',
+          qlPastTopic: '📖 গত ক্লাসে যা পড়িয়েছিলেন',
+          possibleQ: '❓ সম্ভাব্য প্রশ্ন:',
+          markDone: '⬜ পড়া হয়েছে মার্ক করুন',
+          markedDone: '✅ পড়া হয়েছে',
+          editShortBtn: '✏️ এডিট',
+          deleteShortBtn: '🗑️ মুছুন',
+          noPrevNote: 'এখনো কোনো পূর্ববর্তী টপিক সংরক্ষণ করা হয়নি। আজকের ক্লাসের পড়া নিচে যোগ করুন।',
+          noPrevNoteTeacher: '-এর জন্য এখনো কোনো ক্লাসের পড়া যোগ করা হয়নি।',
+          nextClassLabel: 'পরবর্তী ক্লাস:',
+          nextWeek: 'আগামী সপ্তাহে',
+          addTodayBtn: '+ আজকের পড়া যোগ করুন',
+          teachersPageTitle: 'শিক্ষক ও বিষয়সমূহ',
+          teachersPageSub: 'যেকোনো শিক্ষক বা বিষয়ে ট্যাপ করে সব পুরনো নোট, হিস্ট্রি এবং নাম/কোর্স এডিট করুন।',
+          weeklyClassesFmt: 'সপ্তাহে {w}টি ক্লাস • {n}টি নোট',
+          latestTopicKicker: 'সর্বশেষ টপিক',
+          noNoteShort: 'কোনো নোট নেই',
+          routineTimeBadge: '⏰ সকাল ৯:০০ – দুপুর ১:০৫ পর্যন্ত (১ম – ৫ম পিরিয়ড)',
+          dirTableTitle: 'শিক্ষকদের তালিকা ও পদবি (Teachers Directory)',
+          qlAddExtraBtn: '+ এক্সট্রা/আজকের ক্লাসের পড়া যোগ করুন',
+          qlOpenHistoryBtn: 'সব পুরনো নোট ও হিস্ট্রি দেখুন',
+          topicModalAddTitle: 'আজকের ক্লাসের পড়া যোগ করুন',
+          topicModalEditTitle: 'টপিক এডিট করুন',
+          nextClassCalloutSub: 'এই টপিকটি ওই ক্লাসের আগে "আগের ক্লাসের পড়া" হিসেবে অটোমেটিক দেখাবে।',
+          lblTopicTitle: 'টপিকের নাম / অধ্যায় *',
+          phTopicTitle: 'যেমন: প্লেটোর আদর্শ রাষ্ট্র বা অধ্যায় ৩',
+          lblTopicDetails: 'পৃষ্ঠা নম্বর / রেফারেন্স (ঐচ্ছিক)',
+          phTopicDetails: 'যেমন: পৃষ্ঠা ৪৫-৫২, হ্যান্ডনোট থেকে পড়িয়েছেন...',
+          lblTopicQuestions: 'সম্ভাব্য প্রশ্ন / নোট (ঐচ্ছিক)',
+          phTopicQuestions: 'যেমন: ১. ন্যায়বিচার কী? ২. শিক্ষা ব্যবস্থার ধাপ...',
+          lblTopicClassType: 'ক্লাসের ধরন / বার',
+          optExtraClass: '⚡ এক্সট্রা / রিশিডিউল ক্লাস',
+          lblTopicDate: 'তারিখ',
+          btnCancel: 'বাতিল',
+          btnSave: 'সংরক্ষণ করুন',
+          lblCustomName: 'ডিসপ্লে নাম (যেমন: Murtaza Sir, Nishi Ma'am)',
+          lblCustomCourse: 'কোর্সের নাম (ঐচ্ছিক, যেমন: Political Theory)',
+          phCustomCourse: 'কোর্সের নাম লিখুন...',
+          saveMetaBtn: 'নাম ও কোর্স সেভ করুন',
+          tdHistoryHeading: 'সংরক্ষিত টপিক হিস্ট্রি',
+          tdAddNoteBtn: '+ নতুন টপিক',
+          noNotesTeacherList: 'এই শিক্ষক/বিষয়ের জন্য এখনো কোনো টপিক লেখা হয়নি।',
+          statusDone: 'পড়া হয়েছে',
+          statusPending: 'বাকি আছে',
+          btnEdit: 'এডিট',
+          btnDelete: 'মুছুন',
+          bkTitle: 'ব্যাকআপ ও রিস্টোর (JSON)',
+          bkSub: 'সব নোট ও সেটিংস সংরক্ষণ বা রিস্টোর করুন',
+          exportJsonBtn: '⬇️ JSON ফাইল ডাউনলোড করুন',
+          copyJsonBtn: '📋 JSON টেক্সট কপি করুন',
+          bkPasteLabel: 'JSON পেস্ট করে রিস্টোর করুন',
+          importTextBtn: 'টেক্সট থেকে রিস্টোর',
+          triggerImportFileBtn: '⬆️ ফাইল থেকে রিস্টোর',
+          delModalTitle: 'নোটটি মুছে ফেলবেন?',
+          delModalBody: 'এই টপিকটি মুছে ফেললে আর ফিরিয়ে আনা যাবে না।',
+          delCancelBtn: 'না, থাক',
+          confirmDeleteBtn: 'হ্যাঁ, মুছে ফেলুন',
+          extraBadge: '⚡ এক্সট্রা ক্লাস',
+          toastMarked: '✅ পড়া সম্পন্ন হিসেবে মার্ক হয়েছে!',
+          toastUnmarked: 'মার্ক সরানো হয়েছে',
+          toastTomorrow: 'আগামীকালের ({d}) প্রস্তুতি দেখানো হচ্ছে',
+          toastTopicUpdated: 'টপিক আপডেট করা হয়েছে!',
+          toastTopicSaved: 'নতুন টপিক সংরক্ষিত হয়েছে!',
+          toastMetaSaved: 'নাম ও কোর্স সেভ হয়েছে!',
+          toastDeleted: 'নোটটি মুছে ফেলা হয়েছে',
+          toastDownloaded: 'ব্যাকআপ ফাইল ডাউনলোড হয়েছে!',
+          toastDownloadErr: 'ডাউনলোড সম্ভব হয়নি, কপি অপশন ব্যবহার করুন',
+          toastCopied: 'ব্যাকআপ JSON কপি করা হয়েছে!',
+          toastCopyErr: 'কপি করা যায়নি',
+          toastRestored: 'ব্যাকআপ সফলভাবে রিস্টোর হয়েছে!',
+          toastInvalidJson: 'সঠিক ব্যাকআপ JSON নয়!',
+          toastPasteFirst: 'আগে JSON টেক্সট পেস্ট করুন'
+        },
+        en: {
+          brandSub: 'Political Science (Honours 2nd Year) • Dinajpur Govt. College',
+          langBtnText: 'বাং',
+          storageWarn: '⚠️ Opened via file manager (content://), so persistent storage is blocked. Use the web link or APK to save permanently.',
+          tabDailyDesk: '📅 Daily Prep',
+          tabTeachersDesk: '👨‍🏫 Teachers & History',
+          tabRoutineDesk: '📋 Routine (Up to 1:05)',
+          tabDailyMob: 'Daily Prep',
+          tabTeachersMob: 'Teachers',
+          tabRoutineMob: 'Routine',
+          qlTitle: 'Quick Class Lookup',
+          qlHint: '1-tap previous topic',
+          selectDay: 'Select Day',
+          tomorrowBtn: '⏭️ Tomorrow's Prep',
+          progressSuffix: '— Prep Progress',
+          prevPrepHeader: '📖 Previous Class Topic (Today's Prep)',
+          prevClassSummary: 'Last class summary',
+          qlPastTopic: '📖 Taught in Last Class',
+          possibleQ: '❓ Possible Questions:',
+          markDone: '⬜ Mark as Prepared',
+          markedDone: '✅ Prepared',
+          editShortBtn: '✏️ Edit',
+          deleteShortBtn: '🗑️ Delete',
+          noPrevNote: 'No previous topic saved yet. Add today's class topic below.',
+          noPrevNoteTeacher: ' has no saved class topics yet.',
+          nextClassLabel: 'Next Class:',
+          nextWeek: 'Next Week',
+          addTodayBtn: '+ Add Today's Topic',
+          teachersPageTitle: 'Teachers & Subjects',
+          teachersPageSub: 'Tap any teacher or subject to view all past notes, history, and edit display/course names.',
+          weeklyClassesFmt: '{w} classes/week • {n} notes',
+          latestTopicKicker: 'Latest Topic',
+          noNoteShort: 'No notes yet',
+          routineTimeBadge: '⏰ 9:00 AM – 1:05 PM (1st – 5th Period Only)',
+          dirTableTitle: 'Teachers Directory & Designation',
+          qlAddExtraBtn: '+ Add Extra / Today's Class Topic',
+          qlOpenHistoryBtn: 'View All Past Notes & History',
+          topicModalAddTitle: 'Add Today's Class Topic',
+          topicModalEditTitle: 'Edit Topic',
+          nextClassCalloutSub: 'This topic will automatically appear as "Previous Class Topic" before that class.',
+          lblTopicTitle: 'Topic / Chapter Name *',
+          phTopicTitle: 'e.g., Plato's Ideal State or Chapter 3',
+          lblTopicDetails: 'Page Numbers / Reference (Optional)',
+          phTopicDetails: 'e.g., Pages 45-52, lecture handout...',
+          lblTopicQuestions: 'Possible Questions / Notes (Optional)',
+          phTopicQuestions: 'e.g., 1. What is Justice? 2. Stages of Education...',
+          lblTopicClassType: 'Class Type / Day',
+          optExtraClass: '⚡ Extra / Rescheduled Class',
+          lblTopicDate: 'Date',
+          btnCancel: 'Cancel',
+          btnSave: 'Save Topic',
+          lblCustomName: 'Display Name (e.g., Murtaza Sir, Nishi Ma'am)',
+          lblCustomCourse: 'Course Name (Optional, e.g., Political Theory)',
+          phCustomCourse: 'Enter course name...',
+          saveMetaBtn: 'Save Name & Course',
+          tdHistoryHeading: 'Saved Topic History',
+          tdAddNoteBtn: '+ New Topic',
+          noNotesTeacherList: 'No topics recorded for this teacher/subject yet.',
+          statusDone: 'Prepared',
+          statusPending: 'Pending',
+          btnEdit: 'Edit',
+          btnDelete: 'Delete',
+          bkTitle: 'Backup & Restore (JSON)',
+          bkSub: 'Export or restore all your notes and settings',
+          exportJsonBtn: '⬇️ Download JSON Backup',
+          copyJsonBtn: '📋 Copy JSON Text',
+          bkPasteLabel: 'Paste JSON to Restore',
+          importTextBtn: 'Restore from Text',
+          triggerImportFileBtn: '⬆️ Restore from File',
+          delModalTitle: 'Delete this note?',
+          delModalBody: 'Once deleted, this topic cannot be recovered.',
+          delCancelBtn: 'Keep It',
+          confirmDeleteBtn: 'Yes, Delete',
+          extraBadge: '⚡ Extra Class',
+          toastMarked: '✅ Marked as prepared!',
+          toastUnmarked: 'Unmarked',
+          toastTomorrow: 'Showing tomorrow's ({d}) prep',
+          toastTopicUpdated: 'Topic updated!',
+          toastTopicSaved: 'New topic saved!',
+          toastMetaSaved: 'Name & course saved!',
+          toastDeleted: 'Note deleted',
+          toastDownloaded: 'Backup file downloaded!',
+          toastDownloadErr: 'Download failed, use Copy option',
+          toastCopied: 'Backup JSON copied!',
+          toastCopyErr: 'Copy failed',
+          toastRestored: 'Backup restored successfully!',
+          toastInvalidJson: 'Invalid backup JSON!',
+          toastPasteFirst: 'Paste JSON text first'
+        }
+      };
+
+      function tStr(key) {
+        var pack = I18N[currentLang] || I18N.bn;
+        return pack[key] || I18N.bn[key] || key;
+      }
+
+      // =====================================================================
+      // 3. SCHEDULE DATA (STRICTLY UP TO 01:05 PM / 5TH PERIOD)
       // =====================================================================
       var DAYS = [
-        { id: 'Sunday',    bn: 'রবি',   shortEn: 'Sun', jsDay: 0 },
-        { id: 'Monday',    bn: 'সোম',   shortEn: 'Mon', jsDay: 1 },
-        { id: 'Tuesday',   bn: 'মঙ্গল', shortEn: 'Tue', jsDay: 2 },
-        { id: 'Wednesday', bn: 'বুধ',   shortEn: 'Wed', jsDay: 3 },
-        { id: 'Thursday',  bn: 'বৃহঃ',  shortEn: 'Thu', jsDay: 4 }
+        { id: 'Sunday',    bn: 'রবি',   bnFull: 'রবিবার',    shortEn: 'Sun', jsDay: 0 },
+        { id: 'Monday',    bn: 'সোম',   bnFull: 'সোমবার',    shortEn: 'Mon', jsDay: 1 },
+        { id: 'Tuesday',    bn: 'মঙ্গল', bnFull: 'মঙ্গলবার',  shortEn: 'Tue', jsDay: 2 },
+        { id: 'Wednesday', bn: 'বুধ',   bnFull: 'বুধবার',    shortEn: 'Wed', jsDay: 3 },
+        { id: 'Thursday',  bn: 'বৃহঃ',  bnFull: 'বৃহস্পতিবার', shortEn: 'Thu', jsDay: 4 }
       ];
 
       var PERIODS = {
-        1: { label: '1st Period', time: '9:00-9:45',   tutorial: false },
-        2: { label: '2nd Period', time: '9:50-10:35',  tutorial: false },
-        3: { label: '3rd Period', time: '10:40-11:25', tutorial: false },
-        4: { label: '4th Period', time: '11:30-12:15', tutorial: false },
-        5: { label: '5th Period', time: '12:20-01:05', tutorial: false },
-        6: { label: '6th Period', time: '01:40-02:30', tutorial: false },
-        7: { label: '7th Period', time: '02:30-03:20', tutorial: false },
-        8: { label: '8th Period', time: '03:20-04:10', tutorial: true  },
-        9: { label: '9th Period', time: '04:10-05:00', tutorial: true  }
+        1: { labelEn: '1st Period', labelBn: '১ম পিরিয়ড', time: '9:00-9:45' },
+        2: { labelEn: '2nd Period', labelBn: '২য় পিরিয়ড', time: '9:50-10:35' },
+        3: { labelEn: '3rd Period', labelBn: '৩য় পিরিয়ড', time: '10:40-11:25' },
+        4: { labelEn: '4th Period', labelBn: '৪র্থ পিরিয়ড', time: '11:30-12:15' },
+        5: { labelEn: '5th Period', labelBn: '৫ম পিরিয়ড', time: '12:20-01:05' }
       };
 
       var TEACHER_ORDER = ['MA', 'RI', 'NS', 'TR', 'AL', 'RH', 'MR', 'SN', 'Economics', 'Sociology', 'English'];
@@ -1533,49 +1704,38 @@
         Sunday: [
           { period: 2, teacherId: 'RI',        room: '4303' },
           { period: 3, teacherId: 'MR',        room: '4303' },
-          { period: 5, teacherId: 'Economics', room: '-'    },
-          { period: 6, teacherId: 'RI',        room: '4303' },
-          { period: 8, teacherId: 'MA',        room: '4303' }
+          { period: 5, teacherId: 'Economics', room: '-'    }
         ],
         Monday: [
           { period: 2, teacherId: 'MR',        room: '4303' },
           { period: 3, teacherId: 'Sociology', room: '-'    },
           { period: 4, teacherId: 'TR',        room: '4303' },
-          { period: 5, teacherId: 'Economics', room: '-'    },
-          { period: 7, teacherId: 'MA',        room: '4302' },
-          { period: 9, teacherId: 'RI',        room: '302'  }
+          { period: 5, teacherId: 'Economics', room: '-'    }
         ],
         Tuesday: [
           { period: 2, teacherId: 'Sociology', room: '-'    },
           { period: 3, teacherId: 'AL',        room: '4303' },
           { period: 4, teacherId: 'RH',        room: '4303' },
-          { period: 5, teacherId: 'English',   room: '-'    },
-          { period: 6, teacherId: 'RI',        room: '4303' },
-          { period: 8, teacherId: 'RI',        room: '4303' }
+          { period: 5, teacherId: 'English',   room: '-'    }
         ],
         Wednesday: [
           { period: 2, teacherId: 'RH',        room: '4303' },
           { period: 4, teacherId: 'SN',        room: '4303' },
-          { period: 5, teacherId: 'TR',        room: '4303' },
-          { period: 7, teacherId: 'AL',        room: '4302' },
-          { period: 8, teacherId: 'AL',        room: '4302' },
-          { period: 9, teacherId: 'SN',        room: '4303' }
+          { period: 5, teacherId: 'TR',        room: '4303' }
         ],
         Thursday: [
           { period: 2, teacherId: 'MA',        room: '4303' },
           { period: 3, teacherId: 'SN',        room: '4303' },
-          { period: 5, teacherId: 'NS',        room: '4303' },
-          { period: 6, teacherId: 'RI',        room: '4302' },
-          { period: 8, teacherId: 'NS',        room: '4303' },
-          { period: 9, teacherId: 'SN',        room: '4303' }
+          { period: 5, teacherId: 'NS',        room: '4303' }
         ]
       };
 
       // =====================================================================
-      // 3. STATE MANAGEMENT
+      // 4. STATE
       // =====================================================================
       var STORAGE_KEY = 'dgc_polsci_h2_prep_tracker_v2';
       var THEME_KEY = 'dgc_polsci_h2_theme';
+      var LANG_KEY = 'dgc_polsci_h2_lang';
 
       var appState = {
         notes: [],
@@ -1584,6 +1744,7 @@
         customNames: {}
       };
 
+      var currentLang = 'bn';
       var activeTab = 'daily';
       var selectedDay = getDefaultDay();
       var activeQuickLookupId = null;
@@ -1603,21 +1764,17 @@
               appState.customNames = parsed.customNames && typeof parsed.customNames === 'object' ? parsed.customNames : {};
             }
           }
-        } catch (e) {
-          // Ignore corrupted data
-        }
+        } catch (e) {}
       }
 
       function saveState() {
         try {
           safeStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-        } catch (e) {
-          // Safe fallback already handled
-        }
+        } catch (e) {}
       }
 
       // =====================================================================
-      // 4. HELPERS
+      // 5. HELPERS
       // =====================================================================
       function escapeHtml(str) {
         if (str === null || str === undefined) return '';
@@ -1653,11 +1810,21 @@
         return yyyy + '-' + mm + '-' + dd;
       }
 
-      function getDayBn(dayId) {
+      function getDayLabel(dayId) {
         for (var i = 0; i < DAYS.length; i++) {
-          if (DAYS[i].id === dayId) return DAYS[i].bn + 'বার';
+          if (DAYS[i].id === dayId) {
+            return currentLang === 'bn'
+              ? (DAYS[i].bnFull + ' (' + DAYS[i].id + ')')
+              : (DAYS[i].id + ' (' + DAYS[i].bnFull + ')');
+          }
         }
         return dayId;
+      }
+
+      function getPeriodLabel(pNum) {
+        var p = PERIODS[pNum];
+        if (!p) return '';
+        return currentLang === 'bn' ? p.labelBn : p.labelEn;
       }
 
       function getTeacherDisplayName(teacherId) {
@@ -1708,8 +1875,9 @@
             var pInfo = PERIODS[cls.period];
             return {
               dayId: dayObj.id,
-              dayBn: dayObj.bn,
-              periodLabel: pInfo.label,
+              dayBn: dayObj.bnFull,
+              periodNum: cls.period,
+              periodLabel: getPeriodLabel(cls.period),
               time: pInfo.time,
               room: cls.room
             };
@@ -1719,7 +1887,7 @@
       }
 
       function formatNoteDate(note) {
-        var prefix = note.isExtra ? '⚡ এক্সট্রা ক্লাস' : (note.taughtDay ? getDayBn(note.taughtDay) : '');
+        var prefix = note.isExtra ? tStr('extraBadge') : (note.taughtDay ? getDayLabel(note.taughtDay) : '');
         var datePart = note.dateStr || '';
         if (prefix && datePart) return prefix + ' • ' + datePart;
         return prefix || datePart || '';
@@ -1736,9 +1904,84 @@
       }
 
       // =====================================================================
-      // 5. RENDER FUNCTIONS
+      // 6. RENDER STATIC & DYNAMIC UI
       // =====================================================================
+      function applyStaticTranslations() {
+        document.documentElement.setAttribute('lang', currentLang);
+        document.getElementById('brandSubText').textContent = tStr('brandSub');
+        document.getElementById('langToggleBtn').textContent = tStr('langBtnText');
+        document.getElementById('storageBannerText').textContent = tStr('storageWarn');
+
+        document.getElementById('deskTabDaily').textContent = tStr('tabDailyDesk');
+        document.getElementById('deskTabTeachers').textContent = tStr('tabTeachersDesk');
+        document.getElementById('deskTabRoutine').textContent = tStr('tabRoutineDesk');
+
+        document.getElementById('mobTabDaily').textContent = tStr('tabDailyMob');
+        document.getElementById('mobTabTeachers').textContent = tStr('tabTeachersMob');
+        document.getElementById('mobTabRoutine').textContent = tStr('tabRoutineMob');
+
+        document.getElementById('qlTitleText').textContent = tStr('qlTitle');
+        document.getElementById('qlHintText').textContent = tStr('qlHint');
+        document.getElementById('selectDayLabel').textContent = tStr('selectDay');
+        document.getElementById('tomorrowPrepBtn').textContent = tStr('tomorrowBtn');
+
+        document.getElementById('teachersPageTitle').textContent = tStr('teachersPageTitle');
+        document.getElementById('teachersPageSub').textContent = tStr('teachersPageSub');
+
+        document.getElementById('routineTimeBadge').textContent = tStr('routineTimeBadge');
+        document.getElementById('dirTableTitle').textContent = tStr('dirTableTitle');
+
+        document.getElementById('qlAddExtraBtn').textContent = tStr('qlAddExtraBtn');
+        document.getElementById('qlOpenHistoryBtn').textContent = tStr('qlOpenHistoryBtn');
+
+        document.getElementById('nextClassCalloutSub').textContent = tStr('nextClassCalloutSub');
+        document.getElementById('lblTopicTitle').textContent = tStr('lblTopicTitle');
+        document.getElementById('topicTitleInput').placeholder = tStr('phTopicTitle');
+        document.getElementById('lblTopicDetails').textContent = tStr('lblTopicDetails');
+        document.getElementById('topicDetailsInput').placeholder = tStr('phTopicDetails');
+        document.getElementById('lblTopicQuestions').textContent = tStr('lblTopicQuestions');
+        document.getElementById('topicQuestionsInput').placeholder = tStr('phTopicQuestions');
+        document.getElementById('lblTopicClassType').textContent = tStr('lblTopicClassType');
+        document.getElementById('lblTopicDate').textContent = tStr('lblTopicDate');
+        document.getElementById('btnTopicDeleteInModal').textContent = tStr('deleteShortBtn');
+        document.getElementById('btnTopicCancel').textContent = tStr('btnCancel');
+        document.getElementById('btnTopicSave').textContent = tStr('btnSave');
+
+        var sel = document.getElementById('topicClassTypeSelect');
+        var prevVal = sel.value;
+        var optHtml = '';
+        for (var i = 0; i < DAYS.length; i++) {
+          var d = DAYS[i];
+          var lbl = currentLang === 'bn' ? (d.bnFull + ' (' + d.id + ')') : (d.id + ' (' + d.bnFull + ')');
+          optHtml += '<option value="' + d.id + '">' + escapeHtml(lbl) + '</option>';
+        }
+        optHtml += '<option value="Extra">' + escapeHtml(tStr('optExtraClass')) + '</option>';
+        sel.innerHTML = optHtml;
+        if (prevVal) sel.value = prevVal;
+
+        document.getElementById('lblCustomName').textContent = tStr('lblCustomName');
+        document.getElementById('lblCustomCourse').textContent = tStr('lblCustomCourse');
+        document.getElementById('customCourseInput').placeholder = tStr('phCustomCourse');
+        document.getElementById('saveTeacherMetaBtn').textContent = tStr('saveMetaBtn');
+        document.getElementById('tdHistoryHeading').textContent = tStr('tdHistoryHeading');
+        document.getElementById('tdAddNoteBtn').textContent = tStr('tdAddNoteBtn');
+
+        document.getElementById('bkTitle').textContent = tStr('bkTitle');
+        document.getElementById('bkSub').textContent = tStr('bkSub');
+        document.getElementById('exportJsonBtn').textContent = tStr('exportJsonBtn');
+        document.getElementById('copyJsonBtn').textContent = tStr('copyJsonBtn');
+        document.getElementById('bkPasteLabel').textContent = tStr('bkPasteLabel');
+        document.getElementById('importTextBtn').textContent = tStr('importTextBtn');
+        document.getElementById('triggerImportFileBtn').textContent = tStr('triggerImportFileBtn');
+
+        document.getElementById('delModalTitle').textContent = tStr('delModalTitle');
+        document.getElementById('delModalBody').textContent = tStr('delModalBody');
+        document.getElementById('delCancelBtn').textContent = tStr('delCancelBtn');
+        document.getElementById('confirmDeleteBtn').textContent = tStr('confirmDeleteBtn');
+      }
+
       function renderAll() {
+        applyStaticTranslations();
         renderQuickLookupStrip();
         renderDayPills();
         renderDailyClasses();
@@ -1771,9 +2014,11 @@
           var d = DAYS[i];
           var isSelected = d.id === selectedDay;
           var isToday = d.id === todayId;
+          var topTxt = currentLang === 'bn' ? d.bn : d.shortEn;
+          var subTxt = currentLang === 'bn' ? d.shortEn : d.bn;
           html += '<button type="button" class="day-pill' + (isSelected ? ' active' : '') + '" data-action="select-day" data-day="' + escapeHtml(d.id) + '">' +
-            '<span class="day-bn">' + escapeHtml(d.bn) + '</span>' +
-            '<span class="day-en">' + escapeHtml(d.shortEn) + '</span>' +
+            '<span class="day-bn">' + escapeHtml(topTxt) + '</span>' +
+            '<span class="day-en">' + escapeHtml(subTxt) + '</span>' +
             (isToday ? '<span class="today-dot"></span>' : '') +
             '</button>';
         }
@@ -1792,6 +2037,7 @@
           var t = TEACHERS[cls.teacherId];
           var displayName = getTeacherDisplayName(cls.teacherId);
           var pInfo = PERIODS[cls.period];
+          var pLabel = getPeriodLabel(cls.period);
           var latestNote = getLatestNoteForTeacher(cls.teacherId);
           var customCourse = appState.courseNames[cls.teacherId] || '';
           var nextCls = findNextClass(cls.teacherId, selectedDay, cls.period);
@@ -1804,8 +2050,8 @@
           }
 
           var nextText = nextCls
-            ? (nextCls.dayId + ' (' + nextCls.dayBn + '), ' + nextCls.periodLabel + ' • ' + nextCls.time)
-            : 'আগামী সপ্তাহে';
+            ? (getDayLabel(nextCls.dayId) + ', ' + nextCls.periodLabel + ' • ' + nextCls.time)
+            : tStr('nextWeek');
 
           var prepStateClass = latestNote ? (isDone ? ' state-done' : ' state-pending') : '';
 
@@ -1814,10 +2060,7 @@
           html += '  <div class="card-top-left">';
           html += '    <div class="meta-badges">';
           html += '      <span class="code-badge">' + escapeHtml(t.code) + '</span>';
-          html += '      <span class="period-text">' + escapeHtml(pInfo.label + ' • ' + pInfo.time) + '</span>';
-          if (pInfo.tutorial) {
-            html += '    <span class="tutorial-badge">Tutorial / In-course</span>';
-          }
+          html += '      <span class="period-text">' + escapeHtml(pLabel + ' • ' + pInfo.time) + '</span>';
           html += '    </div>';
           html += '    <h3 class="teacher-title">' + escapeHtml(displayName) + '</h3>';
           if (customCourse) {
@@ -1830,7 +2073,7 @@
           // Previous Class Prep Box
           html += '<div class="prep-box' + prepStateClass + '">';
           html += '  <div class="prep-box-head">';
-          html += '    <span class="prep-box-label">📖 আগের ক্লাসের পড়া (আজকের প্রস্তুতি)</span>';
+          html += '    <span class="prep-box-label">' + escapeHtml(tStr('prevPrepHeader')) + '</span>';
           if (latestNote) {
             html += '  <span class="prep-date">' + escapeHtml(formatNoteDate(latestNote)) + '</span>';
           }
@@ -1842,28 +2085,32 @@
               html += '<div class="prep-detail">' + escapeHtml(latestNote.details) + '</div>';
             }
             if (latestNote.questions) {
-              html += '<div class="prep-questions"><span class="prep-questions-label">❓ সম্ভাব্য প্রশ্ন:</span>' + escapeHtml(latestNote.questions) + '</div>';
+              html += '<div class="prep-questions"><span class="prep-questions-label">' + escapeHtml(tStr('possibleQ')) + '</span>' + escapeHtml(latestNote.questions) + '</div>';
             }
-            html += '<button type="button" class="prep-toggle-btn' + (isDone ? ' done' : '') + '" data-action="toggle-prep" data-note-id="' + escapeHtml(latestNote.id) + '">' +
-              (isDone ? '✅ পড়া হয়েছে' : '⬜ পড়া হয়েছে মার্ক করুন') +
+            html += '<div class="prep-actions-row">';
+            html += '  <button type="button" class="prep-toggle-btn' + (isDone ? ' done' : '') + '" data-action="toggle-prep" data-note-id="' + escapeHtml(latestNote.id) + '">' +
+              escapeHtml(isDone ? tStr('markedDone') : tStr('markDone')) +
               '</button>';
+            html += '  <button type="button" class="prep-edit-btn" data-action="edit-note" data-note-id="' + escapeHtml(latestNote.id) + '">' +
+              escapeHtml(tStr('editShortBtn')) +
+              '</button>';
+            html += '</div>';
           } else {
-            html += '<div class="prep-empty">এখনো কোনো পূর্ববর্তী টপিক সংরক্ষণ করা হয়নি। আজকের ক্লাসের পড়া নিচে যোগ করুন।</div>';
+            html += '<div class="prep-empty">' + escapeHtml(tStr('noPrevNote')) + '</div>';
           }
           html += '</div>';
 
           // Footer
           html += '<div class="card-footer">';
-          html += '  <div class="next-class-text"><strong>পরবর্তী ক্লাস:</strong> ' + escapeHtml(nextText) + '</div>';
-          html += '  <button type="button" class="btn-primary" data-action="add-topic" data-id="' + escapeHtml(cls.teacherId) + '" data-period="' + cls.period + '">+ আজকের পড়া যোগ করুন</button>';
+          html += '  <div class="next-class-text"><strong>' + escapeHtml(tStr('nextClassLabel')) + '</strong> ' + escapeHtml(nextText) + '</div>';
+          html += '  <button type="button" class="btn-primary" data-action="add-topic" data-id="' + escapeHtml(cls.teacherId) + '" data-period="' + cls.period + '">' + escapeHtml(tStr('addTodayBtn')) + '</button>';
           html += '</div>';
           html += '</article>';
         }
 
         container.innerHTML = html;
 
-        // Progress Bar Update
-        document.getElementById('progressLabel').textContent = getDayBn(selectedDay) + ' (' + selectedDay + ') — প্রস্তুতি অগ্রগতি';
+        document.getElementById('progressLabel').textContent = getDayLabel(selectedDay) + ' ' + tStr('progressSuffix');
         document.getElementById('progressCount').textContent = preparedCount + ' / ' + totalWithNotes;
         var pct = totalWithNotes > 0 ? Math.round((preparedCount / totalWithNotes) * 100) : 0;
         document.getElementById('progressBarFill').style.width = pct + '%';
@@ -1881,10 +2128,14 @@
           var notesCount = getNotesForTeacher(tid).length;
           var latestNote = getLatestNoteForTeacher(tid);
 
+          var statsText = tStr('weeklyClassesFmt')
+            .replace('{w}', weeklyCount)
+            .replace('{n}', notesCount);
+
           html += '<button type="button" class="teacher-card" style="--accent-color:' + escapeHtml(t.color) + '" data-action="open-teacher" data-id="' + escapeHtml(tid) + '">';
           html += '  <div class="teacher-card-head">';
           html += '    <span class="code-badge">' + escapeHtml(t.code) + '</span>';
-          html += '    <span class="teacher-stats">সপ্তাহে ' + weeklyCount + 'টি ক্লাস • ' + notesCount + 'টি নোট</span>';
+          html += '    <span class="teacher-stats">' + escapeHtml(statsText) + '</span>';
           html += '  </div>';
           html += '  <div>';
           html += '    <div class="teacher-title">' + escapeHtml(displayName) + '</div>';
@@ -1893,8 +2144,8 @@
           }
           html += '  </div>';
           html += '  <div class="teacher-latest-box">';
-          html += '    <div class="teacher-latest-kicker">সর্বশেষ টপিক</div>';
-          html += '    <div class="teacher-latest-val">' + (latestNote ? escapeHtml(latestNote.title) : '<span style="color:var(--text-muted);font-weight:400;font-style:italic;">কোনো নোট নেই</span>') + '</div>';
+          html += '    <div class="teacher-latest-kicker">' + escapeHtml(tStr('latestTopicKicker')) + '</div>';
+          html += '    <div class="teacher-latest-val">' + (latestNote ? escapeHtml(latestNote.title) : '<span style="color:var(--text-muted);font-weight:400;font-style:italic;">' + escapeHtml(tStr('noNoteShort')) + '</span>') + '</div>';
           html += '  </div>';
           html += '</button>';
         }
@@ -1902,6 +2153,16 @@
       }
 
       function renderFullRoutine() {
+        var thead = document.getElementById('fullRoutineTableHead');
+        var thHtml = '<tr><th>' + (currentLang === 'bn' ? 'বার / Day' : 'Day / বার') + '</th>';
+        for (var p = 1; p <= 5; p++) {
+          var pInfo = PERIODS[p];
+          var pTitle = currentLang === 'bn' ? pInfo.labelBn : pInfo.labelEn;
+          thHtml += '<th>' + escapeHtml(pTitle) + '<br/><span style="font-weight:400;font-size:10px;">' + escapeHtml(pInfo.time) + '</span></th>';
+        }
+        thHtml += '</tr>';
+        thead.innerHTML = thHtml;
+
         var tbody = document.getElementById('fullRoutineTableBody');
         var html = '';
         for (var i = 0; i < DAYS.length; i++) {
@@ -1913,25 +2174,24 @@
           }
 
           html += '<tr>';
-          html += '<td class="day-col">' + escapeHtml(day.id) + ' <span style="font-weight:400;color:var(--text-muted);">(' + escapeHtml(day.bn) + ')</span></td>';
+          html += '<td class="day-col">' + escapeHtml(day.bnFull) + ' <span style="font-weight:400;color:var(--text-muted);">(' + escapeHtml(day.shortEn) + ')</span></td>';
 
-          for (var p = 1; p <= 9; p++) {
-            if (p === 6 && i === 0) {
-              html += '<td rowspan="5" class="leisure-col">LEISURE</td>';
-            }
-            var c = byPeriod[p];
+          for (var per = 1; per <= 5; per++) {
+            var c = byPeriod[per];
             if (!c) {
               html += '<td style="color:var(--text-muted);opacity:0.35;">—</td>';
             } else {
-              var label = 'H-2-' + c.teacherId + (c.room !== '-' ? '-' + c.room : '');
-              html += '<td style="font-weight:700;">' + escapeHtml(label) + '</td>';
+              var tName = getTeacherDisplayName(c.teacherId);
+              var roomTxt = c.room !== '-' ? ('Room ' + c.room) : '';
+              html += '<td><div style="font-weight:700;">' + escapeHtml(tName) + '</div>' +
+                (roomTxt ? '<div style="font-size:10px;color:var(--text-muted);">' + escapeHtml(roomTxt) + '</div>' : '') +
+                '</td>';
             }
           }
           html += '</tr>';
         }
         tbody.innerHTML = html;
 
-        // Teacher Directory Table
         var dirBody = document.getElementById('teacherDirectoryTableBody');
         var dirHtml = '';
         for (var k = 0; k < TEACHER_ORDER.length; k++) {
@@ -1940,7 +2200,7 @@
           dirHtml += '<tr>' +
             '<td style="text-align:center;">' + t.sl + '</td>' +
             '<td style="text-align:center;font-weight:800;color:var(--primary-text);">' + escapeHtml(t.id) + '</td>' +
-            '<td style="font-weight:600;">' + escapeHtml(t.fullName) + '</td>' +
+            '<td><div style="font-weight:700;">' + escapeHtml(getTeacherDisplayName(t.id)) + '</div><div style="font-size:11px;color:var(--text-muted);">' + escapeHtml(t.fullName) + '</div></td>' +
             '<td style="color:var(--text-muted);">' + escapeHtml(t.designation) + '</td>' +
             '</tr>';
         }
@@ -1948,7 +2208,7 @@
       }
 
       // =====================================================================
-      // 6. MODALS
+      // 7. MODALS
       // =====================================================================
       function showModal(id) {
         var el = document.getElementById(id);
@@ -1971,7 +2231,7 @@
 
       function renderQuickLookupContent(teacherId) {
         var displayName = getTeacherDisplayName(teacherId);
-        var customCourse = appState.courseNames[teacherId] || 'গত ক্লাসের সারসংক্ষেপ';
+        var customCourse = appState.courseNames[teacherId] || tStr('prevClassSummary');
         var latestNote = getLatestNoteForTeacher(teacherId);
 
         document.getElementById('qlTeacherName').textContent = displayName;
@@ -1982,7 +2242,7 @@
           var isDone = !!appState.preparedMap[latestNote.id];
           var html = '<div class="prep-box ' + (isDone ? 'state-done' : 'state-pending') + '" style="margin:0;">';
           html += '  <div class="prep-box-head">';
-          html += '    <span class="prep-box-label">📖 গত ক্লাসে যা পড়িয়েছিলেন</span>';
+          html += '    <span class="prep-box-label">' + escapeHtml(tStr('qlPastTopic')) + '</span>';
           html += '    <span class="prep-date">' + escapeHtml(formatNoteDate(latestNote)) + '</span>';
           html += '  </div>';
           html += '  <div class="prep-topic-title' + (isDone ? ' done' : '') + '">' + escapeHtml(latestNote.title) + '</div>';
@@ -1990,16 +2250,21 @@
             html += '<div class="prep-detail">' + escapeHtml(latestNote.details) + '</div>';
           }
           if (latestNote.questions) {
-            html += '<div class="prep-questions"><span class="prep-questions-label">❓ সম্ভাব্য প্রশ্ন:</span>' + escapeHtml(latestNote.questions) + '</div>';
+            html += '<div class="prep-questions"><span class="prep-questions-label">' + escapeHtml(tStr('possibleQ')) + '</span>' + escapeHtml(latestNote.questions) + '</div>';
           }
-          html += '  <button type="button" class="prep-toggle-btn' + (isDone ? ' done' : '') + '" data-action="toggle-prep" data-note-id="' + escapeHtml(latestNote.id) + '">' +
-            (isDone ? '✅ পড়া হয়েছে' : '⬜ পড়া হয়েছে মার্ক করুন') +
+          html += '  <div class="prep-actions-row">';
+          html += '    <button type="button" class="prep-toggle-btn' + (isDone ? ' done' : '') + '" data-action="toggle-prep" data-note-id="' + escapeHtml(latestNote.id) + '">' +
+            escapeHtml(isDone ? tStr('markedDone') : tStr('markDone')) +
             '</button>';
+          html += '    <button type="button" class="prep-edit-btn" data-action="edit-note" data-note-id="' + escapeHtml(latestNote.id) + '">' +
+            escapeHtml(tStr('editShortBtn')) +
+            '</button>';
+          html += '  </div>';
           html += '</div>';
           box.innerHTML = html;
         } else {
           box.innerHTML = '<div class="prep-box" style="margin:0;text-align:center;padding:18px;">' +
-            '<div class="prep-empty">' + escapeHtml(displayName) + '-এর জন্য এখনো কোনো ক্লাসের পড়া যোগ করা হয়নি।</div>' +
+            '<div class="prep-empty">' + escapeHtml(displayName + tStr('noPrevNoteTeacher')) + '</div>' +
             '</div>';
         }
       }
@@ -2016,8 +2281,15 @@
 
         document.getElementById('topicTeacherId').value = teacherId;
         document.getElementById('topicNoteId').value = existingNote ? existingNote.id : '';
-        document.getElementById('topicModalTitle').textContent = existingNote ? 'টপিক এডিট করুন' : 'আজকের ক্লাসের পড়া যোগ করুন';
+        document.getElementById('topicModalTitle').textContent = existingNote ? tStr('topicModalEditTitle') : tStr('topicModalAddTitle');
         document.getElementById('topicModalSubtitle').textContent = displayName + ' (' + t.code + ')';
+
+        var delBtn = document.getElementById('btnTopicDeleteInModal');
+        if (existingNote) {
+          delBtn.classList.remove('hidden');
+        } else {
+          delBtn.classList.add('hidden');
+        }
 
         document.getElementById('topicTitleInput').value = existingNote ? existingNote.title : '';
         document.getElementById('topicDetailsInput').value = existingNote ? (existingNote.details || '') : '';
@@ -2034,8 +2306,8 @@
 
         var nextCls = findNextClass(teacherId, dayId, period);
         var nextText = nextCls
-          ? ('🔔 পরবর্তী ক্লাস: ' + nextCls.dayId + ' (' + nextCls.dayBn + '), ' + nextCls.periodLabel + ' • ' + nextCls.time)
-          : '🔔 পরবর্তী ক্লাস: আগামী সপ্তাহে';
+          ? ('🔔 ' + tStr('nextClassLabel') + ' ' + getDayLabel(nextCls.dayId) + ', ' + nextCls.periodLabel + ' • ' + nextCls.time)
+          : ('🔔 ' + tStr('nextClassLabel') + ' ' + tStr('nextWeek'));
         document.getElementById('nextClassCalloutText').textContent = nextText;
 
         showModal('topicModal');
@@ -2058,7 +2330,7 @@
         var listEl = document.getElementById('tdNotesList');
         var notes = getNotesForTeacher(teacherId);
         if (notes.length === 0) {
-          listEl.innerHTML = '<div class="prep-box" style="margin:0;text-align:center;padding:18px;"><div class="prep-empty">এই শিক্ষক/বিষয়ের জন্য এখনো কোনো টপিক লেখা হয়নি।</div></div>';
+          listEl.innerHTML = '<div class="prep-box" style="margin:0;text-align:center;padding:18px;"><div class="prep-empty">' + escapeHtml(tStr('noNotesTeacherList')) + '</div></div>';
           return;
         }
 
@@ -2069,7 +2341,7 @@
           html += '<div class="history-item">';
           html += '  <div class="history-item-head">';
           html += '    <div style="font-weight:700;font-size:14px;">' + escapeHtml(n.title) + '</div>';
-          html += '    <span class="status-pill ' + (isDone ? 'done' : 'pending') + '">' + (isDone ? 'পড়া হয়েছে' : 'বাকি আছে') + '</span>';
+          html += '    <span class="status-pill ' + (isDone ? 'done' : 'pending') + '">' + escapeHtml(isDone ? tStr('statusDone') : tStr('statusPending')) + '</span>';
           html += '  </div>';
           if (n.details) {
             html += '<div class="prep-detail" style="margin:0;">' + escapeHtml(n.details) + '</div>';
@@ -2080,8 +2352,8 @@
           html += '  <div class="history-item-foot">';
           html += '    <span>' + escapeHtml(formatNoteDate(n)) + '</span>';
           html += '    <div>';
-          html += '      <button type="button" class="text-link-btn text-link-edit" data-action="edit-note" data-note-id="' + escapeHtml(n.id) + '">এডিট</button>';
-          html += '      <button type="button" class="text-link-btn text-link-del" data-action="delete-note" data-note-id="' + escapeHtml(n.id) + '">মুছুন</button>';
+          html += '      <button type="button" class="text-link-btn text-link-edit" data-action="edit-note" data-note-id="' + escapeHtml(n.id) + '">' + escapeHtml(tStr('btnEdit')) + '</button>';
+          html += '      <button type="button" class="text-link-btn text-link-del" data-action="delete-note" data-note-id="' + escapeHtml(n.id) + '">' + escapeHtml(tStr('btnDelete')) + '</button>';
           html += '    </div>';
           html += '  </div>';
           html += '</div>';
@@ -2090,7 +2362,7 @@
       }
 
       // =====================================================================
-      // 7. TAB & THEME SWITCHING
+      // 8. TAB, THEME & LANGUAGE SWITCHING
       // =====================================================================
       function switchTab(tabName) {
         activeTab = tabName;
@@ -2119,13 +2391,16 @@
         document.getElementById('themeToggleBtn').textContent = resolved === 'dark' ? '☀️' : '🌙';
       }
 
-      function initTheme() {
-        var saved = safeStorage.getItem(THEME_KEY);
-        applyTheme(saved === 'light' ? 'light' : 'dark');
+      function initThemeAndLang() {
+        var savedTheme = safeStorage.getItem(THEME_KEY);
+        applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+
+        var savedLang = safeStorage.getItem(LANG_KEY);
+        currentLang = savedLang === 'en' ? 'en' : 'bn';
       }
 
       // =====================================================================
-      // 8. EVENT DELEGATION & LISTENERS
+      // 9. EVENT DELEGATION & LISTENERS
       // =====================================================================
       document.addEventListener('click', function (e) {
         var target = e.target.closest('[data-action]');
@@ -2163,7 +2438,7 @@
             appState.preparedMap[noteId] = !appState.preparedMap[noteId];
             saveState();
             renderAll();
-            showToast(appState.preparedMap[noteId] ? '✅ পড়া সম্পন্ন হিসেবে মার্ক হয়েছে!' : 'মার্ক সরানো হয়েছে');
+            showToast(appState.preparedMap[noteId] ? tStr('toastMarked') : tStr('toastUnmarked'));
             return;
           }
           if (action === 'edit-note') {
@@ -2191,14 +2466,19 @@
           }
         }
 
-        // Close modal when clicking directly on backdrop
         if (e.target.classList && e.target.classList.contains('modal-backdrop')) {
           var modalId = e.target.getAttribute('data-modal');
           if (modalId) hideModal(modalId);
         }
       });
 
-      // Header & Utility Buttons
+      document.getElementById('langToggleBtn').addEventListener('click', function () {
+        currentLang = currentLang === 'bn' ? 'en' : 'bn';
+        safeStorage.setItem(LANG_KEY, currentLang);
+        renderAll();
+        showToast(currentLang === 'bn' ? 'ভাষা: বাংলা' : 'Language: English');
+      });
+
       document.getElementById('dismissBannerBtn').addEventListener('click', function () {
         document.getElementById('storageBanner').classList.add('hidden');
       });
@@ -2214,14 +2494,13 @@
         selectedDay = getTomorrowDay();
         renderDayPills();
         renderDailyClasses();
-        showToast('আগামীকালের (' + getDayBn(selectedDay) + ') প্রস্তুতি দেখানো হচ্ছে');
+        showToast(tStr('toastTomorrow').replace('{d}', getDayLabel(selectedDay)));
       });
 
       document.getElementById('openBackupBtn').addEventListener('click', function () {
         showModal('backupModal');
       });
 
-      // Quick Lookup Modal Buttons
       document.getElementById('qlAddExtraBtn').addEventListener('click', function () {
         var tid = activeQuickLookupId;
         hideModal('quickLookupModal');
@@ -2236,7 +2515,15 @@
         if (tid) openTeacherDetailModal(tid);
       });
 
-      // Topic Form Submit
+      document.getElementById('btnTopicDeleteInModal').addEventListener('click', function () {
+        var noteId = document.getElementById('topicNoteId').value;
+        if (noteId) {
+          pendingDeleteNoteId = noteId;
+          hideModal('topicModal');
+          showModal('confirmDeleteModal');
+        }
+      });
+
       document.getElementById('topicForm').addEventListener('submit', function (e) {
         e.preventDefault();
         var teacherId = document.getElementById('topicTeacherId').value;
@@ -2264,7 +2551,7 @@
               break;
             }
           }
-          showToast('টপিক আপডেট করা হয়েছে!');
+          showToast(tStr('toastTopicUpdated'));
         } else {
           appState.notes.push({
             id: 'note_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
@@ -2277,7 +2564,7 @@
             dateStr: dateStr,
             createdAt: Date.now()
           });
-          showToast('নতুন টপিক সংরক্ষিত হয়েছে!');
+          showToast(tStr('toastTopicSaved'));
         }
 
         saveState();
@@ -2285,7 +2572,6 @@
         renderAll();
       });
 
-      // Teacher Detail Modal Save & Add
       document.getElementById('saveTeacherMetaBtn').addEventListener('click', function () {
         if (!activeTeacherDetailId) return;
         var nameVal = document.getElementById('customNameInput').value.trim();
@@ -2300,7 +2586,7 @@
         saveState();
         renderAll();
         openTeacherDetailModal(activeTeacherDetailId);
-        showToast('নাম ও কোর্স সেভ হয়েছে!');
+        showToast(tStr('toastMetaSaved'));
       });
 
       document.getElementById('tdAddNoteBtn').addEventListener('click', function () {
@@ -2308,19 +2594,17 @@
         openTopicModal({ teacherId: activeTeacherDetailId, dayId: selectedDay });
       });
 
-      // Delete Confirmation
       document.getElementById('confirmDeleteBtn').addEventListener('click', function () {
         if (pendingDeleteNoteId) {
           appState.notes = appState.notes.filter(function (n) { return n.id !== pendingDeleteNoteId; });
           delete appState.preparedMap[pendingDeleteNoteId];
           saveState();
           renderAll();
-          showToast('নোটটি মুছে ফেলা হয়েছে');
+          showToast(tStr('toastDeleted'));
         }
         hideModal('confirmDeleteModal');
       });
 
-      // Backup & Restore Actions
       document.getElementById('exportJsonBtn').addEventListener('click', function () {
         try {
           var jsonStr = JSON.stringify(appState, null, 2);
@@ -2333,9 +2617,9 @@
           a.click();
           document.body.removeChild(a);
           URL.revokeObjectURL(url);
-          showToast('ব্যাকআপ ফাইল ডাউনলোড হয়েছে!');
+          showToast(tStr('toastDownloaded'));
         } catch (e) {
-          showToast('ডাউনলোড সম্ভব হয়নি, কপি অপশন ব্যবহার করুন');
+          showToast(tStr('toastDownloadErr'));
         }
       });
 
@@ -2349,9 +2633,9 @@
         temp.select();
         try {
           document.execCommand('copy');
-          showToast('ব্যাকআপ JSON কপি করা হয়েছে!');
+          showToast(tStr('toastCopied'));
         } catch (e) {
-          showToast('কপি করা যায়নি');
+          showToast(tStr('toastCopyErr'));
         }
         document.body.removeChild(temp);
       });
@@ -2367,19 +2651,19 @@
             saveState();
             renderAll();
             hideModal('backupModal');
-            showToast('ব্যাকআপ সফলভাবে রিস্টোর হয়েছে!');
+            showToast(tStr('toastRestored'));
           } else {
-            showToast('সঠিক ব্যাকআপ JSON নয়!');
+            showToast(tStr('toastInvalidJson'));
           }
         } catch (e) {
-          showToast('JSON ফরম্যাট সঠিক নয়!');
+          showToast(tStr('toastInvalidJson'));
         }
       }
 
       document.getElementById('importTextBtn').addEventListener('click', function () {
         var val = document.getElementById('importJsonTextarea').value.trim();
         if (!val) {
-          showToast('আগে JSON টেক্সট পেস্ট করুন');
+          showToast(tStr('toastPasteFirst'));
           return;
         }
         restoreFromJsonString(val);
@@ -2401,23 +2685,22 @@
       });
 
       // =====================================================================
-      // 9. BOOTSTRAP
+      // 10. BOOTSTRAP & SERVICE WORKER
       // =====================================================================
       if (!storageAvailable) {
         document.getElementById('storageBanner').classList.remove('hidden');
       }
-      initTheme();
+      initThemeAndLang();
       loadState();
       switchTab('daily');
       renderAll();
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        });
+      }
     })();
-  </script>
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js').catch(function () {});
-      });
-    }
   </script>
 </body>
 </html>

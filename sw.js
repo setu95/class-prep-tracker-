@@ -1,4 +1,4 @@
-const CACHE_NAME = 'class-prep-tracker-v1';
+const CACHE_NAME = 'class-prep-tracker-v3';
 const ASSETS = [
   './',
   './index.html',
